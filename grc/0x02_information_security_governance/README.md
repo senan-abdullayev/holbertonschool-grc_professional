@@ -1,17 +1,14 @@
-# 0x02. Information Security Governance — Corvant Logistics (P3)
+# 0x02. Information Security Governance
 
-## Overview and Implementation Details
-This directory contains the governance, organisational design, RACI accountability, behavioural metrics, and operational change deliverables for Corvant Logistics (`corvant.local`) Phase 3 (P3). All evidence-backed deliverables and live directory, service desk queue, and warehouse scanner identity changes are executed strictly through the Corvant Service Desk Portal (`http://localhost:8080`) under the Phase 2 (`rights.md`) decision-rights authority model.
+## Submitted Files and Evidence Provenance
 
-## Submitted File Inventory and Evidence Provenance
+This directory contains the submitted deliverables for Task 0 of the Corvant Logistics Information Security Governance engagement.
 
-| File Name | Status / Purpose | Evidence Sources & Provenance |
+| File | Description | Evidence Source and Provenance |
 | :--- | :--- | :--- |
-| `README.md` | Project inventory, provenance map, implementation details, and limitations. | Project specification and P2 `rights.md` baseline governance rules. |
-| `instinct.md` | Task 0 initial hypothesis on security office reporting line, first three functional hires, IT self-evaluation conflict vs. collaboration, and key workload questions. | Pre-evidence baseline declaration written prior to inspecting the P3 artifact pack or Service Desk Portal exports (per Task 0 instructions). |
+| `README.md` | Inventory of currently submitted files in this directory, their provenance, and scope limitations. | Project instructions for `0x02. Information Security Governance` (Task 0). |
+| `instinct.md` | Pre-evidence hypothesis declaring an initial security reporting line, three proposed functional hires, one IT self-assessment risk versus one collaboration advantage, and three workload/skills questions. | Author's declared baseline assumptions recorded prior to opening the P3 artifact pack or querying the Service Desk Portal, per Task 0 rules. |
 
-*(Note: As subsequent tasks are completed, each deliverable—`1a-flag.txt`, `staffing.md`, `org.drawio`, `raci.csv`, `5-flag.txt`, `culture.md`, `7-flag.txt`, `memo-paolo.md`, and `transfer.md`—will be added here with its exact P3 artifact pack document names and live portal `EVR-P3-NNNN` / `RFC-P3-NNNN` reference IDs.)*
-
-## Scope and Limitations
-- **Pre-Evidence Baseline (`instinct.md`):** Because Task 0 explicitly prohibits inspecting the P3 pack or portal exports prior to writing `instinct.md`, `instinct.md` makes no unverified claims regarding budget fit, salary benchmarks, or live ticket hours.
-- **Lab Environment Constraints:** All operational evidence and state validations are bounded by the offline `CORVANT-SRV01` lab environment (`corvant.local`) via the web portal without direct administrative shell or database modifications.
+## Implementation Status and Limitations
+- Only pre-evidence planning (`instinct.md`) is submitted at this stage.
+- Per Task 0 instructions, the P3 artifact pack and live portal data were not inspected prior to writing `instinct.md`; therefore, no salary numbers, budget conformance claims, export records, or live system changes are asserted here.
