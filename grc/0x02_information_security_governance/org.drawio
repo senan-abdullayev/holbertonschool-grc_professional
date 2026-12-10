@@ -1,0 +1,159 @@
+<mxfile host="app.diagrams.net" modified="2026-12-10T12:00:00.000Z" agent="diagrams.net" version="24.7.0" type="device">
+  <diagram id="corvant-three-lines-org" name="Corvant Three Lines Security Governance">
+    <mxGraphModel dx="1450" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- GOVERNING BODY CONTAINER -->
+        <mxCell id="gov_box" value="GOVERNING BODY (Accountability to Stakeholders &amp; Strategic Direction)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="1140" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="board" value="&lt;b&gt;Board of Directors / Audit &amp;amp; Risk Committee&lt;/b&gt;&lt;br&gt;Receives material security posture reports, risk escalations &amp;amp; audit assurance; directs governance charter" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="gov_box">
+          <mxGeometry x="310" y="42" width="520" height="62" as="geometry" />
+        </mxCell>
+
+        <!-- EXECUTIVE MANAGEMENT -->
+        <mxCell id="exec_box" value="EXECUTIVE MANAGEMENT &amp; P2 DECISION-RIGHTS AUTHORITIES (rights.md)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="1140" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="ceo" value="&lt;b&gt;Chief Executive Officer (CEO)&lt;/b&gt;&lt;br&gt;Enterprise accountability &amp;amp; executive escalation arbiter for unresolved Second-Line / First-Line disputes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="exec_box">
+          <mxGeometry x="60" y="45" width="440" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="coo" value="&lt;b&gt;Chief Operating Officer (COO)&lt;/b&gt;&lt;br&gt;Executive sponsor outside IT; approves cross-functional RACI directory groups &amp;amp; service desk queues under P2 rights.md" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="exec_box">
+          <mxGeometry x="580" y="45" width="500" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- FIRST LINE CONTAINER -->
+        <mxCell id="line1_box" value="FIRST LINE: Operational Management, Systems Delivery &amp; Business Populations (Owns &amp; Manages Operational Risk)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="40" y="345" width="370" height="535" as="geometry" />
+        </mxCell>
+        <mxCell id="paolo" value="&lt;b&gt;IT Director — Paolo Ricci&lt;/b&gt;&lt;br&gt;Owns IT systems, infrastructure changes &amp;amp; directory operations. Approves shared-scanner migration under P2 rights.md (Not final independent reviewer of own IT changes)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" vertex="1" parent="line1_box">
+          <mxGeometry x="25" y="45" width="320" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="servicedesk" value="&lt;b&gt;IT Operations &amp;amp; Service Desk&lt;/b&gt;&lt;br&gt;Operates corvant.local AD, ticket routing queues (access, incident, training, vendor) &amp;amp; technical change execution" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" vertex="1" parent="line1_box">
+          <mxGeometry x="25" y="155" width="320" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="warehouse" value="&lt;b&gt;Warehouse Operations &amp;amp; Shift Leads&lt;/b&gt;&lt;br&gt;Owns handheld scanner usage, named shift sign-ins &amp;amp; floor operational continuity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" vertex="1" parent="line1_box">
+          <mxGeometry x="25" y="255" width="320" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="hr_dept" value="&lt;b&gt;Human Resources (HR)&lt;/b&gt;&lt;br&gt;Joiner/mover/leaver lifecycle triggers, role onboarding &amp;amp; mandatory training records" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" vertex="1" parent="line1_box">
+          <mxGeometry x="25" y="355" width="320" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="biz_pops" value="&lt;b&gt;Drivers &amp;amp; Office Populations&lt;/b&gt;&lt;br&gt;Day-to-day adherence to access controls &amp;amp; phishing reporting behaviours" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" vertex="1" parent="line1_box">
+          <mxGeometry x="25" y="445" width="320" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- SECOND LINE CONTAINER -->
+        <mxCell id="line2_box" value="SECOND LINE: Information Security Office (Risk Expertise, Monitoring &amp; Independent Challenge of First Line)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="440" y="345" width="420" height="535" as="geometry" />
+        </mxCell>
+        <mxCell id="nadia" value="&lt;b&gt;Head of Information Security — Nadia Hartmann&lt;/b&gt;&lt;br&gt;Leads Second-Line Security Office outside IT; challenges First-Line IT/operational changes &amp;amp; escalates material risk disputes without IT veto" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" vertex="1" parent="line2_box">
+          <mxGeometry x="30" y="45" width="360" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="grc_lead" value="&lt;b&gt;GRC Lead (Existing Role — Reports to Nadia Hartmann)&lt;/b&gt;&lt;br&gt;Governance framework, RACI accountability design, P2 rights.md compliance, vendor scope review &amp;amp; culture metrics" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" vertex="1" parent="line2_box">
+          <mxGeometry x="30" y="155" width="360" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="hire1" value="&lt;b&gt;Proposed Role 1: Security Operations &amp;amp; Incident Analyst&lt;/b&gt;&lt;br&gt;Security queue triage, incident handling &amp;amp; coordination with Service Desk / external MSSP coverage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" vertex="1" parent="line2_box">
+          <mxGeometry x="30" y="255" width="360" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="hire2" value="&lt;b&gt;Proposed Role 2: IAM &amp;amp; Technical Security Engineer&lt;/b&gt;&lt;br&gt;Access review challenge, directory group governance, IT change security review &amp;amp; scanner identity controls" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" vertex="1" parent="line2_box">
+          <mxGeometry x="30" y="355" width="360" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="hire3" value="&lt;b&gt;Proposed Role 3: Security Governance / Behaviour &amp;amp; Vendor Analyst&lt;/b&gt;&lt;br&gt;Population behaviour interventions (Warehouse, Drivers, Office, IT) &amp;amp; third-party security oversight" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" vertex="1" parent="line2_box">
+          <mxGeometry x="30" y="445" width="360" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- THIRD LINE CONTAINER -->
+        <mxCell id="line3_box" value="THIRD LINE: Independent Assurance" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="890" y="345" width="290" height="535" as="geometry" />
+        </mxCell>
+        <mxCell id="audit" value="&lt;b&gt;Internal Audit&lt;/b&gt;&lt;br&gt;Provides independent, objective assurance to Governing Body over both First-Line operations and Second-Line security oversight.&lt;br&gt;&lt;br&gt;&lt;i&gt;Boundary:&lt;/i&gt; Owns NO routine security controls, queues, change approvals, or operational fixes." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;" vertex="1" parent="line3_box">
+          <mxGeometry x="25" y="135" width="240" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- LEGEND & NOTES -->
+        <mxCell id="legend_box" value="LEGEND &amp;amp; PROPOSAL ASSUMPTIONS / NOTES" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontStyle=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="30" width="350" height="850" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_text" value="&lt;b&gt;Line Legend:&lt;/b&gt;&lt;br&gt;1. &lt;b&gt;Solid Black Arrow:&lt;/b&gt; Direct Accountability &amp;amp; Management Reporting Line&lt;br&gt;2. &lt;b&gt;Dashed Red Arrow:&lt;/b&gt; Independent Challenge, Risk Escalation &amp;amp; P2 Decision-Right Governance Path (No IT Veto)&lt;br&gt;3. &lt;b&gt;Dotted Blue Arrow:&lt;/b&gt; Operational Collaboration &amp;amp; Workflow Interface (IT, HR, Service Desk, Populations)&lt;br&gt;4. &lt;b&gt;Dash-Dot Purple Arrow:&lt;/b&gt; Independent Third-Line Audit Evaluation &amp;amp; Board Assurance&lt;br&gt;&lt;br&gt;&lt;b&gt;P2 Decision Rights (rights.md) Applied:&lt;/b&gt;&lt;br&gt;- &lt;b&gt;COO:&lt;/b&gt; Approves cross-functional RACI directory groups and service desk queues.&lt;br&gt;- &lt;b&gt;IT Director (Paolo Ricci):&lt;/b&gt; Approves operational shared-scanner migration to preserve warehouse continuity, while Second Line independently challenges risk.&lt;br&gt;- &lt;b&gt;Conflict Prevention:&lt;/b&gt; IT never serves as the final independent reviewer of its own changes or material risk exceptions.&lt;br&gt;- &lt;b&gt;Third-Line Separation:&lt;/b&gt; Internal Audit sits outside operational queues and owns zero routine fixes.&lt;br&gt;&lt;br&gt;&lt;b&gt;Proposal-Dependent Assumptions:&lt;/b&gt;&lt;br&gt;- &lt;i&gt;Reporting Option:&lt;/i&gt; Reflects the non-IT executive reporting option (Head of Information Security reporting to COO/CEO outside IT Director Paolo Ricci, with independent escalation to the Board/Audit &amp;amp; Risk Committee).&lt;br&gt;- &lt;i&gt;Staffing Roles:&lt;/i&gt; Three proposed functional hires under Nadia Hartmann ( alongside GRC Lead) remain subject to final P3 budget envelope and MSSP outsourcing scope alignment in staffing.md." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;" vertex="1" parent="legend_box">
+          <mxGeometry x="15" y="40" width="320" height="790" as="geometry" />
+        </mxCell>
+
+        <!-- EDGES: SOLID BLACK (DIRECT REPORTING & ACCOUNTABILITY) -->
+        <mxCell id="e_ceo_board" value="Accountable to" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="ceo" target="board">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_coo_ceo" value="Reports to" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="coo" target="ceo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_paolo_coo" value="1st-Line Reporting" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="paolo" target="coo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sd_paolo" value="Reports to" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="servicedesk" target="paolo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_nadia_coo" value="2nd-Line Reporting (Outside IT)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="nadia" target="coo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_grc_nadia" value="Reports to" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="grc_lead" target="nadia">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_h1_nadia" value="Reports to" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="hire1" target="grc_lead">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_audit_board" value="3rd-Line Functional Reporting" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="audit" target="board">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1150" y="325" />
+              <mxPoint x="1150" y="100" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- EDGES: DASHED RED (CHALLENGE, ESCALATION & P2 DECISION RIGHTS) -->
+        <mxCell id="e_nadia_board" value="Material Posture &amp; Independent Risk Escalation" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b85450;strokeWidth=2;dashed=1;" edge="1" parent="1" source="nadia" target="board">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="550" y="330" />
+              <mxPoint x="550" y="165" />
+              <mxPoint x="600" y="165" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_nadia_paolo" value="Challenges IT Changes &amp; Exceptions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b85450;strokeWidth=2;dashed=1;" edge="1" parent="1" source="nadia" target="paolo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_coo_rights" value="P2 Approval: RACI Groups &amp; Queues" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b85450;strokeWidth=2;dashed=1;" edge="1" parent="1" source="grc_lead" target="coo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="845" y="540" />
+              <mxPoint x="845" y="325" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_paolo_scanner" value="P2 Approval: Scanner Migration" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b85450;strokeWidth=2;dashed=1;" edge="1" parent="1" source="paolo" target="warehouse">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="55" y="430" />
+              <mxPoint x="55" y="635" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- EDGES: DOTTED BLUE (COLLABORATION INTERFACES) -->
+        <mxCell id="e_sec_sd" value="Queue Triage &amp; Ticket Routing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0066cc;strokeWidth=2;dashed=1;dashPattern=1 2;startArrow=classic;startFill=1;" edge="1" parent="1" source="hire1" target="servicedesk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sec_wh" value="Named Scanner Identity Transition" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0066cc;strokeWidth=2;dashed=1;dashPattern=1 2;startArrow=classic;startFill=1;" edge="1" parent="1" source="hire2" target="warehouse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sec_hr" value="JML Access &amp; Onboarding Alignment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0066cc;strokeWidth=2;dashed=1;dashPattern=1 2;startArrow=classic;startFill=1;" edge="1" parent="1" source="hire3" target="hr_dept">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sec_pops" value="Behaviour Metrics &amp; Phishing Reporting" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0066cc;strokeWidth=2;dashed=1;dashPattern=1 2;startArrow=classic;startFill=1;" edge="1" parent="1" source="hire3" target="biz_pops">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- EDGES: DASH-DOT PURPLE (INDEPENDENT AUDIT ASSURANCE) -->
+        <mxCell id="e_audit_l2" value="Audits 2nd-Line Oversight" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9673a6;strokeWidth=2;dashed=1;dash
