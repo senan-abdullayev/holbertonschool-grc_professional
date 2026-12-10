@@ -1,0 +1,64 @@
+# Corvant Logistics (corvant.local) — 2027 Programme Events & Decision Traceability
+
+Strategy Input Source: approved-cut fallback (Run ID: RUN-2027-7BC30EF4; Input reference SHA-256: 7bc30ef44240debf847c426c2108bd8e2ec49a28bb50f209e0d96e27ebd12a62; Started UTC: 2026-12-11T01:34:00+00:00)
+Baseline Governance Inputs: P1 cut.md (€760,000 year-one budget), P2 rights.md, P3 raci.csv, P4 pack (Arkwell Automation October 2027 breach report), and portal exports (EVR-P4-NNNN)
+Approved-Cut Fallback Programme State:
+- Funded: CV-I01 (Customer identity MFA rollout), CV-I02 (Quarterly access recertification), CV-I03 (Identity application population inventory), CV-I04 (Privileged identity normalization), CV-I05 (Supplier access governance), CV-I06 (Incident reporting and exercise), CV-I07 (Security steering and board oversight), CV-I09 (Backup recovery validation)
+- Deferred: CV-I08 (Warehouse account attribution), CV-I10 (Vulnerability reporting and remediation), CV-I11 (Awareness behaviour programme), CV-I12 (External assurance review)
+
+---
+
+## Event 1: EV-2027-001
+- Occurrence Date: 2027-10-17T11:00:00Z
+- Source Module & Evidence Export ID: service desk (security incident) — EVR-P4-0001.csv (and P4 pack Arkwell Automation breach report)
+- Related P1 cut.md Decision: Relates to supplier/incident governance (CV-I05 Supplier access governance and CV-I06 Incident reporting and exercise in the approved-cut fallback; compare against your P1 cut.md funding/deferral decision for supplier/incident controls). However, receipt of a supplier breach notice and opening an investigation does not by itself establish causal compromise of corvant.local systems.
+- Observed Condition vs. Interpretation:
+  - Observed: On 2027-10-17T11:00:00Z, a supplier_breach_notification event (EV-2027-001) was recorded in service desk (security incident) with summary: "Arkwell supplier breach notice received; Corvant impact investigation opened".
+  - Interpretation: External supplier disruption at Arkwell Automation triggered an internal impact investigation, but observed facts must be separated from confirmed internal compromise until technical and access evidence is reviewed.
+- Responsible Response Owner & Open Exposure Question: [Insert exact response/escalation owner from P2 rights.md and P3 raci.csv for incident escalation / supplier governance]; Open question: Which Corvant systems, accounts, or data flows interact with Arkwell Automation, and did the Arkwell breach affect Corvant?
+
+## Event 2: EV-2027-002
+- Occurrence Date: 2027-10-19T09:00:00Z
+- Source Module & Evidence Export ID: service desk — EVR-P4-0001.csv
+- Related P1 cut.md Decision: Aligns with CV-I08 (Warehouse account attribution), which is deferred in the approved-cut fallback (and CV-I03 / CV-I04 where funded; compare against your P1 cut.md decision for warehouse identity/attribution). While temporal coincidence with EV-2027-001 exists, the record alone does not prove Arkwell caused the warehouse attribution delay.
+- Observed Condition vs. Interpretation:
+  - Observed: On 2027-10-19T09:00:00Z, a warehouse_identity event (EV-2027-002) was recorded in service desk with summary: "Shared warehouse attribution investigation delayed".
+  - Interpretation: Shared warehouse identity/attribution remains a bottleneck or open investigation item where warehouse account attribution was deferred, complicating user-level accountability.
+- Responsible Response Owner & Open Exposure Question: [Insert exact owner from P2 rights.md and P3 raci.csv for warehouse identity / access governance]; Open question: What warehouse accounts or devices lack clear individual attribution, and what residual exposure does that delay create?
+
+## Event 3: EV-2027-003
+- Occurrence Date: 2027-10-20T09:00:00Z
+- Source Module & Evidence Export ID: monitoring — EVR-P4-0001.csv and EVR-P4-0002.csv
+- Related P1 cut.md Decision: Aligns with CV-I10 (Vulnerability reporting and remediation), which is deferred in the approved-cut fallback (compare against your P1 cut.md decision for patch/vulnerability remediation).
+- Observed Condition vs. Interpretation:
+  - Observed: On 2027-10-20T09:00:00Z, a patch_scope event (EV-2027-003) was recorded in monitoring with summary: "Scope exclusions persist in patch reporting". In EVR-P4-0002.csv across 2027-01 to 2027-12, 40 inventoried assets consistently show 35 inScope and 5 excluded (out_of_scope_exception), with patchedInScope between 26 and 31 (74% to 89% in-scope compliance, dropping to 26/35 = 74% in 2027-12).
+  - Interpretation: Headline patch figures risk overstating true coverage when 5 of 40 inventoried assets are excluded each month and in-scope patch compliance dips to 74% in December 2027.
+- Responsible Response Owner & Open Exposure Question: [Insert exact owner from P2 rights.md and P3 raci.csv for patch/vulnerability or monitoring governance]; Open question: Which 5 assets carry the out_of_scope_exception exclusion, and what unpatched exposure exists across both excluded and in-scope assets?
+
+## Event 4: EV-2027-004
+- Occurrence Date: 2027-10-21T09:00:00Z
+- Source Module & Evidence Export ID: phishing platform — EVR-P4-0001.csv
+- Related P1 cut.md Decision: Aligns with CV-I11 (Awareness behaviour programme), which is deferred in the approved-cut fallback (compare against your P1 cut.md decision for awareness/phishing).
+- Observed Condition vs. Interpretation:
+  - Observed: On 2027-10-21T09:00:00Z, a phishing_behaviour event (EV-2027-004) was recorded in phishing platform with summary: "Phishing reporting behaviour remains weak".
+  - Interpretation: Weak phishing reporting indicates employees are still not reliably reporting suspicious messages where the awareness behaviour programme was deferred.
+- Responsible Response Owner & Open Exposure Question: [Insert exact owner from P2 rights.md and P3 raci.csv for awareness/phishing measurement]; Open question: Which populations show the lowest reporting rates, and how does that affect incident detection?
+
+---
+
+## Comparison of Two Task 0 Forecasts Against Actual 2027 Outcomes
+
+1. Forecast 1 ([Insert Initiative ID from forecast.md — e.g., Patch / Vulnerability or Access Governance forecast]):
+   - Expected (forecast.md): [State the expected control/process outcome and test observation recorded in forecast.md before running Year One]
+   - Observed in 2027 Run: In RUN-2027-7BC30EF4 (approved-cut fallback), CV-I10 (Vulnerability reporting and remediation) was deferred, EV-2027-003 recorded persistent scope exclusions in patch reporting on 2027-10-20T09:00:00Z, and EVR-P4-0002.csv shows 5 of 40 inventoried assets excluded each month with in-scope compliance at 74%-89% (26/35 in 2027-12).
+   - Assessment: [Compare your forecast.md expectation against EVR-P4-0001.csv and EVR-P4-0002.csv, noting any confounders such as excluded assets or fallback vs. custom cut.md differences]
+
+2. Forecast 2 ([Insert Second Initiative ID from forecast.md — e.g., Phishing/Awareness or Third-Party/Supplier forecast]):
+   - Expected (forecast.md): [State the expected control/process outcome and test observation/third-party prediction recorded in forecast.md before running Year One]
+   - Observed in 2027 Run: In RUN-2027-7BC30EF4 (approved-cut fallback), CV-I11 (Awareness behaviour programme) was deferred and EV-2027-004 recorded weak phishing reporting behaviour on 2027-10-21T09:00:00Z, following EV-2027-001 (Arkwell supplier breach notice received; Corvant impact investigation opened) on 2027-10-17T11:00:00Z and EV-2027-002 (Shared warehouse attribution investigation delayed) on 2027-10-19T09:00:00Z.
+   - Assessment: [Compare your forecast.md expectation against EVR-P4-0001.csv, explicitly separating observed events from unproven causal links]
+```[cite: 24, 26]
+
+### Next Steps
+1. Copy the text above into `events.txt`, fill in the bracketed owner names and your pre-run `forecast.md` comparisons, and save it as UTF-8 ending with a newline.
+2. Pull the remaining portal exports (access reviews, backup jobs and restore tests, and phishing simulations) whenever you are ready for the next task.
