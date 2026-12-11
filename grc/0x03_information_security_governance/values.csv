@@ -1,0 +1,7 @@
+metricId,period,value,unit,evidenceIds,numerator,denominator,calculation_note
+MET-01,2027-12,74.29,percent,EVR-P4-0002,26,35,Dec 2027 patchedInScope (26) / inScope (35) = 74.29%; 40 inventoried assets minus 5 excluded (out_of_scope_exception); full-year 2027 is 355/420 (84.52%)
+MET-02,2027,87.5,percent,EVR-P4-0002,35,40,In-scope assets (35) / inventoriedAssets (40) = 87.5% each month in 2027; 5 assets excluded under out_of_scope_exception
+MET-03,2027,66.67,percent,EVR-P4-0003,6,9,"Completed reviews (6) / reviewRequired systems (9) = 66.67%; SYS-03, SYS-06, SYS-09 have 'no review recorded in period' (missing record, not zero)"
+MET-04,2027,100.0,percent,EVR-P4-0004,30,30,Successful backup jobs (30) / total recorded backup jobs (30) = 100.0%; job success does not confirm restore success
+MET-05,2027,66.67,percent,EVR-P4-0004,6,9,Passed restore tests (6: RESTORE-01..06) / total recorded restore tests (9: RESTORE-01..09) = 66.67%; 3 failed on SYS-07..09
+MET-06,2027,13.57,percent,EVR-P4-0005,38,280,Campaign-account rows with reported=true (38) / total 2027 simulation rows (280) = 13.57%
