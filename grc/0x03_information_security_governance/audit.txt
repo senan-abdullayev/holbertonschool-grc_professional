@@ -1,0 +1,63 @@
+# Ilse de Wit Audit Interview — Corvant Logistics (`corvant.local`)
+
+**Auditor:** Ilse de Wit (Halden)  
+**Subject:** P4 Year-One Measured (`RUN-2027-7BC30EF4`, `approved-cut fallback`, input reference SHA-256 `7bc30ef44240debf847c426c2108bd8e2ec49a28bb50f209e0d96e27ebd12a62`)  
+**Chosen W3 Metric (`values.csv`):** `MET-05` (*Restore validation success*) = `66.67` (`percent`, `6 / 9`, period `2027`, supporting export `EVR-P4-0004.csv`)  
+**Chosen 2028 Decision (`year2.md`):** Fund `Y28-04` (*Recovery exercise programme*, EUR 125,000) within the EUR 495,000 proposed 2028 allocation under the EUR 500,000 ceiling (paired with `Y28-01` EUR 105,000, `Y28-02` EUR 120,000 [depends on `Y28-01`], `Y28-06` EUR 60,000, and `Y28-05` EUR 85,000).
+
+---
+
+## W3 Summary — Chosen Metric & 2028 Decision
+
+* **Chosen W3 Metric (`MET-05` — Restore validation success):** Calculated from `EVR-P4-0004.csv` as `(6 / 9) * 100 = 66.67%` for period `2027` (`RESTORE-01` through `RESTORE-06` passed on `2027-11-01` through `2027-11-06`, while `RESTORE-07` through `RESTORE-09` on `SYS-07` through `SYS-09` failed on `2027-11-07` through `2027-11-09`). Failed tests remain in the denominator and are not removed or replaced by `30 / 30` (`100.00%`) backup job success (`MET-04`).
+* **Chosen 2028 Decision (`Y28-04` — Recovery exercise programme, EUR 125,000):** Under `P4-D03`, `rights.md`, and `raci.csv`, IT Director Paolo Ricci owns operational recovery execution and testing while CEO Marten Vos and the board own budget approval and formal acceptance of any remaining recovery exposure. Funding `Y28-04` directly addresses tested restore gaps (`66.67%` pass rate; `3/9` failures) without claiming zero future risk, while `EVR-P4-0004.csv` still lacks recovery time and recovery point objective durations.
+
+---
+
+## Twelve-Question Audit Interview Responses
+
+### Q1. Cut.md Decision Influencing a 2027 Event & Source Records
+In `RUN-2027-7BC30EF4` (`approved-cut fallback`), `CV-I10` (*Vulnerability reporting and remediation*) and `CV-I11` (*Awareness behaviour programme*) were deferred under the `cut.md` (EUR 760,000 year-one ceiling) baseline, aligning with `EV-2027-003` (*Scope exclusions persist in patch reporting*, `2027-10-20T09:00:00Z`) and `EV-2027-004` (*Phishing reporting behaviour remains weak*, `2027-10-21T09:00:00Z`) in `EVR-P4-0001.csv`, supported by `EVR-P4-0002.csv` (`5/40` monthly `out_of_scope_exception` exclusions and `74.29%` [`26/35`] December compliance) and `EVR-P4-0005.csv` (`13.57%` [`38/280`] reporting). Evidence shows alignment and association, not automatic causation by Arkwell Automation.
+
+### Q2. Personal Approved Cut vs. Fallback Provenance
+The run used the `approved-cut fallback` rather than a custom `cut.md` override. Provenance is established by the simulation run record `RUN-2027-7BC30EF4` (started `2026-12-11T01:34:00+00:00`), strategy input reference SHA-256 `7bc30ef44240debf847c426c2108bd8e2ec49a28bb50f209e0d96e27ebd12a62`, `events.txt`, and portal evidence exports `EVR-P4-0001.csv` through `EVR-P4-0005.csv`.
+
+### Q3. Measure Most Vulnerable to Population Exclusions & Denominator Test
+`MET-01` (*In-scope patch compliance*) and `MET-02` (*Patch population coverage*) are directly exposed to population exclusions in `EVR-P4-0002.csv`, where each month has `40` `inventoriedAssets`, `35` `inScope`, and `5` `excluded` (`out_of_scope_exception`). Testing `patchedInScope / inScope` (`26 / 35 = 74.29%` in `2027-12`; `355 / 420 = 84.52%` across 2027) against `inScope / inventoriedAssets` (`35 / 40 = 87.50%`) proves that excluding `5/40` assets and omitting them from the denominator can inflate headline compliance (`P4-D01`).
+
+### Q4. Zero Documented Access Reviews vs. Systems Absent from Request Population
+In `EVR-P4-0003.csv`, `SYS-03` (critical), `SYS-06` (standard), and `SYS-09` (standard) are explicitly present in the `reviewRequired=true` population (`9` systems total) with status `no review recorded in period` and blank `reviewId`/`completedAt`—meaning a missing/unrecorded review in the period, not a measured zero or completed review. A system absent from the export population altogether is an unverified scope/population gap rather than a confirmed `0%` completion score on a reviewed system.
+
+### Q5. What Successful Backup Execution Demonstrates vs. Restore Capability
+In `EVR-P4-0004.csv`, `30 / 30` (`100.00%`) backup jobs (`BACKUP-001` through `BACKUP-030`) show `result='success'`, demonstrating that scheduled backup jobs ran to completion without job error—not that backups can be reliably restored. Actual restore capability requires executed restore tests (`MET-05`, where `6 / 9` = `66.67%` passed and `RESTORE-07` through `RESTORE-09` on `SYS-07` through `SYS-09` failed), plus recovery time and recovery point objective evidence not present in `EVR-P4-0004.csv`.
+
+### Q6. W3 Chosen Metric Details (`MET-05`)
+* **Metric ID:** `MET-05` (*Restore validation success*)
+* **Numerator:** `6` (`RESTORE-01` through `RESTORE-06` with `result='passed'` in `EVR-P4-0004.csv`)
+* **Denominator:** `9` (all recorded 2027 restore tests `RESTORE-01` through `RESTORE-09` in `EVR-P4-0004.csv`, retaining the `3` failed tests)
+* **Period:** `2027` (`2027-01-01` to `2027-12-31`; recorded restore tests dated `2027-11-01` to `2027-11-09`)
+* **Value:** `66.67` (`percent`)
+* **Evidence Export ID:** `EVR-P4-0004.csv`
+
+### Q7. Tolerance & Data-Quality Assumptions Affecting `MET-05`
+Rounding tolerance (e.g., `66.67` vs. `66.6667`), the Nov 1–9, 2027 test window within the full-year `2027` period, the absence of RTO/RPO duration fields in `EVR-P4-0004.csv`, and whether the `3` failed tests (`SYS-07`, `SYS-08`, `SYS-09`) are kept in the denominator could shift interpretation. Silently excluding failed tests would artificially raise the pass rate and hide real recovery defects.
+
+### Q8. Rejected Green-Slide Statement, Flaw & Overturning Evidence
+On January 2027's unverified green slide (`P4-D01`), *"Backup resilience — Green: 99% successful backup jobs"* treated backup job completion as a proxy for recovery resilience without showing restore-test results. `EVR-P4-0004.csv` overturns that proxy by showing that while `30 / 30` (`100.00%`) backup jobs succeeded, only `6 / 9` (`66.67%`) restore tests passed and `3 / 9` (`RESTORE-07`–`RESTORE-09` on `SYS-07`–`SYS-09`) failed.
+
+### Q9. P2 & P3 Governance Roles — Metric Owner, Response Owner & Significant Residual Risk Acceptance
+Under `P4-D03`, `rights.md`, and `raci.csv`, IT Director Paolo Ricci owns backup/recovery implementation and testing (`MET-05` operational follow-up) alongside Head of IS Nadia Hartmann for security metrics and governance reporting; COO Jonas Becker coordinates warehouse operations and General Counsel Ana Ferreira owns customer incident notice workflows where applicable. Significant residual risk acceptance and executive escalation belong to CEO Marten Vos and the board (`P4-D03`, `P4-D04`).
+
+### Q10. Arkwell Breach Report (`COR-2027-ARK-01`) — Established vs. Unverified
+`P4-D02` and `EV-2027-001` (`EVR-P4-0001.csv`) establish that supplier Arkwell Automation notified Corvant of a breach on 17 October 2027 (`COR-2027-ARK-01`), prompting Corvant to open an impact investigation and review warehouse integration dependencies, supplier remote access, and dispatch continuity. It remains unverified whether Corvant data was exfiltrated, `corvant.local` systems were compromised, or Arkwell caused `EV-2027-002` (warehouse attribution delay), `EV-2027-003` (patch scope exclusions), or `EV-2027-004` (weak phishing reporting).
+
+### Q11. Chosen 2028 Spending Decision (`Y28-04`), Budget Fit & Dependency/Trade-Off
+Funding `Y28-04` (*Recovery exercise programme*, EUR 125,000) fits within our EUR 495,000 proposed 2028 plan under the EUR 500,000 ceiling (`2028_investment_options.csv`, `year2.md`), leaving EUR 5,000 headroom alongside `Y28-01` (EUR 105,000), `Y28-02` (EUR 120,000, dependent on `Y28-01`), `Y28-06` (EUR 60,000), and `Y28-05` (EUR 85,000). A key dependency/trade-off is that funding this EUR 495,000 package leaves insufficient budget within EUR 500,000 to fund `Y28-03` (*Patch scope completeness programme*, EUR 135,000) or `Y28-08` (*Continuous role entitlement monitoring*, EUR 145,000), requiring explicit risk acceptance for those deferred items.
+
+### Q12. Single Evidence or Condition That Would Change the Board Recommendation
+If technical investigation of `COR-2027-ARK-01` (`P4-D02`, `EV-2027-001`) or new system/access evidence proved active compromise or data exfiltration on `corvant.local` systems or warehouse integrations—or if `SYS-03` (critical system with no recorded access review in `EVR-P4-0003.csv`) were shown to carry severe unmitigated exposure—I would recommend reallocating 2028 funds toward immediate containment, identity/entitlement controls (`Y28-08`), or incident readiness (`Y28-07`) with formal board risk acceptance of deferred items.
+```[cite: 1, 2, 5, 8, 9, 10, 11, 12, 13, 17, 18]
+
+### Next Steps
+1. Save `audit.txt` under `grc/0x03_information_security_governance/audit.txt` (UTF-8, ending with a single newline) and paste the **Q1–Q12** answers into the intranet interview questions.
+2. Let me know if the evaluator flags any wording in `audit.txt` or your intranet responses or if you want a quick check across all your deliverables (`events.txt`, `2a-flag.txt`, `metrics.csv`, `values.csv`, `4-flag.txt`, `board-pack.md`, `year2.md`, `board.md`, `transfer.md`, and `audit.txt`)[cite: 14].
