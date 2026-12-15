@@ -1,0 +1,64 @@
+INTERNAL AUDITOR'S INTERVIEW: Oriana Retail Group P2 (How Long Can Stores Sell?)
+
+Each answer has three parts: a short claim, the record or file where the auditor can check it, and a limitation.
+Evidence IDs are portal exports requested on 2026-12-15. The files named are in my submission folder.
+
+1. Which source establishes the scope of the full evidence population?
+Claim: The scope receipt of EVR-P2-0001 shows all stores, all three services (payment_gateway, inventory_sync, gift_card_authorizer) and 2026-10-01 to 2026-10-07. It returned 420 rows, which equals 20 stores x 7 days x 3 services.
+Reference: EVR-P2-0001 (population hash 22dbcd4e6f0d86b9d9e7455a32b7eb54793a1789c766a95904e56f69d81369a3); dependencies.drawio edge labels; 6-flag.txt.
+Limitation: The row count matches my own arithmetic and the portal's check. I did not independently confirm that 20 is the true number of stores outside the portal.
+
+2. Which apparently sufficient request would have silently omitted a relevant group or event?
+Claim: The portal's default connection-log request (head-office sample STORE-01 to STORE-03, payment gateway and inventory sync only, one day) looks plausible but would omit 17 stores, six of the seven days and the whole gift-card authorizer service. The vendor-default view of offline settings would likewise hide the 5 stores where offline is disabled.
+Reference: The defaults on the portal form (kind=TERMINAL_CONNECTIONS) against EVR-P2-0001; EVR-P2-0002 (5 stores disabled).
+Limitation: I did not submit the narrow requests, so I have not seen their output. This answer comes from the form defaults, not from a recorded export.
+
+3. Which record most clearly contradicts a manager's or an old report's statement?
+Claim: Two records do. (a) EVR-P2-0005 shows the full restore took 260 minutes, against the earlier 2-hour (120-minute) database RTO assumption in D11. (b) EVR-P2-0002 shows 5 of 20 stores have offline disabled, against the statement that offline is enabled globally.
+Reference: EVR-P2-0005 (REST-2026-10-08), EVR-P2-0004 (12 of 12 jobs successful, 0 verified restores), D11, EVR-P2-0002, gaps.md section 2 and 3.
+Limitation: The "enabled globally" statement comes from the lab brief, not from an export I downloaded. The 120-minute figure came from a tabletop exercise, not a test, so the two numbers are not like for like.
+
+4. Which business asset or process carries the material consequence, and why?
+Claim: Store payments carry the largest modelled loss: EUR 31,200 per hour at peak, and EUR 64,896 cumulative at 8 hours. It also has the weakest fallback (offline disabled at 5 stores, EUR 120 cap elsewhere), and it depends on the gift-card server.
+Reference: impact.csv rows for store_payments; EVR-P2-0002; EVR-P2-0003; gaps.md.
+Limitation: The revenue figures are a finance-plan estimate marked "validate" in the supplied pack. They have not been confirmed.
+
+5. What calculation can the auditor reproduce from your files?
+Claim: lost_revenue_eur = revenue_per_hour x hours_elapsed x (1 - remaining_service_fraction). Example: store_payments, peak, 8 h = 31,200 x 8 x (1 - 0.74) = 64,896. The restore shortfall is 260 minus RTO: 140 minutes for store payments (260 - 120).
+Reference: impact.csv (the impact_basis column shows the arithmetic in every row); the pack's data/revenue_and_impact_assumptions.csv; objectives.csv; EVR-P2-0005.
+Limitation: other_impact_eur is blank on every row because the pack gives no backlog or penalty costs. The totals therefore cover lost revenue only.
+
+6. What assumption most affects that calculation, and how did you bound it?
+Claim: The remaining service fraction (0.97, 0.89, 0.74, 0.46, 0.25) drives the result. The same curve is used for all six processes, which suggests a generic estimate. I bounded it only by marking every row "low" confidence and noting that applying the fraction at each checkpoint overstates cumulative loss, because service degrades over time.
+Reference: impact.csv (assumption and confidence columns); the pack's revenue_and_impact_assumptions.csv; EVR-P2-0002.
+Limitation: I did not run a numeric sensitivity range. It is not bounded in the strict sense. EVR-P2-0002 suggests store payments may be worse than the curve, because 25% of stores have no offline fallback.
+
+7. Which person has decision or acceptance authority, and which delegation proves it?
+Claim: The business owners decide the tolerance (for store payments, the operations director), and the executive or risk committee approves the objectives and any risk acceptance. IT supplies capability facts only.
+Reference: guide.md; gaps.md section 8; instinct.md.
+Limitation: I found no delegation record or named approver in the pack documents I reviewed, so no delegation proves this. The authority is stated by role from the lab brief. The objectives in objectives.csv are proposed, not approved.
+
+8. Which decoy or alternative explanation did you reject, on what evidence?
+Claim: I rejected four. (a) "Every process is critical within one hour": the finance estimates show 97% of service remaining at 1 hour for all processes, and the owners describe queuing, manual handover and calendar-based payroll. (b) "Backups succeeded, so recovery works": 12 of 12 jobs succeeded, yet 0 restores were verified, and the one timed restore took 260 minutes. (c) "Gift cards are part of the payment gateway": the traffic goes to a separate on-site server. (d) "The supplier's 2 h / 8 h promise is our recovery capability": it is a promise, not a measurement.
+Reference: D06, D07, D08, D09, D10, D05; EVR-P2-0001, EVR-P2-0003, EVR-P2-0004, EVR-P2-0005; impact.csv.
+Limitation: Rejection (a) rests on the finance estimates and interview notes, which are themselves unvalidated. It shows the claim is untested, not that it is false for every store.
+
+9. Which limitation must be disclosed before a board decision?
+Claim: The restore capability rests on one test run, so its variability is unknown. The loss figures are unvalidated finance estimates. No witnessed offline walkthrough has been done, so offline mode has not been seen working. Whether the gift-card server depends on the central platform is unknown. The RPO gap relies on a backup time (03:00 UTC) that comes from the pack, not from the portal export.
+Reference: gaps.md sections 2 to 4 and 7; EVR-P2-0005; EVR-P2-0004; impact.csv.
+Limitation: The payroll dependency node in dependencies.drawio is documented only and has no technical evidence behind it. Payroll objectives are the least grounded.
+
+10. If a control or change was involved, what confirms the operational state rather than the intention?
+Claim: No change was made. P2 is read-only and Change request is disabled. For the state of controls, I relied on the live exports: per-store offline settings with config_source live_terminal (EVR-P2-0002), a timed restore with start, end and elapsed time (EVR-P2-0005), and the connection log (EVR-P2-0001). A "success" backup status (EVR-P2-0004) was not accepted as proof of recovery.
+Reference: EVR-P2-0001, EVR-P2-0002, EVR-P2-0004, EVR-P2-0005.
+Limitation: The settings show configuration, not behaviour. Only a witnessed walkthrough would confirm that offline sales actually work, and I have not done one.
+
+11. How would the recommended decision change under an alternative valid scenario?
+Claim: Off-peak, the same outage costs less: store payments at 8 hours is EUR 24,960 against EUR 64,896 at peak, so Option A (enable offline at 5 stores) could wait. A second timed restore at or under 120 minutes would remove the restore gap and shrink Option B. If the gift-card server proves independent of the central platform, Option C becomes lower priority.
+Reference: impact.csv (off_peak and peak rows); gaps.md sections 5 and 7.
+Limitation: These are conditional statements. I have no measurement yet for any of the alternative scenarios.
+
+12. Which file would you hand to the next risk analyst, and what still needs verification?
+Claim: gaps.md, because it links the findings, evidence IDs, owners and sequence, and it names the open questions. Alongside it: objectives.csv, impact.csv and dependencies.drawio.
+Reference: gaps.md, objectives.csv, impact.csv, dependencies.drawio.
+Limitation: Still to verify: finance validation of the revenue and service-fraction figures; a witnessed offline walkthrough; a second timed restore; the gift-card server's dependency on the central platform; the backup schedule; the pay-run dates; and formal approval of the objectives by the named owners. The README.md has not been written, so the file inventory and evidence sources are not yet documented.
