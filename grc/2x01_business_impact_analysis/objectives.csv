@@ -1,7 +1,7 @@
 process_id,mtpd_minutes,rto_minutes,rpo_minutes,min_service,evidence_id
-store_payments,480,120,15,Card and gift-card sales at all 20 stores; the 5 stores with offline disabled need capped offline sales (EUR 120) or count as not trading. Reason: modelled peak loss rises from EUR 13728 at 4h to EUR 64896 at 8h and gift cards depend on the on-site authorizer,EVR-P2-0005;EVR-P2-0002;EVR-P2-0003
-ecommerce,720,180,15,Orders accepted and queued with payment authorised later; live stock sync not required. Reason: owner says some orders can queue (D07) and modelled peak loss is EUR 22620 per hour,EVR-P2-0005
-click_collect,720,240,60,Reserved orders handed over manually at store; new reservations may pause. Reason: collection promises are made to customers but handover can be manual (D03),EVR-P2-0005
-loyalty,2880,1440,1440,Sales proceed without points; points credited later. Reason: loyalty impairment does not stop retail transactions (D08) and modelled loss is among the lowest,EVR-P2-0005
-warehouse_fulfilment,1440,480,60,Preloaded pick lists continue; dispatch confirmations may lag. Reason: owner says picks run several hours then shipment events become unreliable (D09),EVR-P2-0005
-payroll,2880,1440,1440,Pay run completes on its calendar date. Reason: payroll follows the pay calendar not trading revenue (D04; D10); pay-run date to be confirmed by finance owner,EVR-P2-0005
+store_payments,480,120,15,Capped offline card sales plus on-site gift-card auth at 20 stores; reason: 5 stores have offline disabled,EVR-P2-0005;EVR-P2-0004;EVR-P2-0002;EVR-P2-0003;EVR-P2-0001
+ecommerce,720,180,15,Orders queued and paid later; reason: checkout needs payment gateway and inventory sync,EVR-P2-0005;EVR-P2-0004;EVR-P2-0001
+click_collect,720,240,60,Manual handover of reserved orders; reason: reservation needs inventory sync,EVR-P2-0005;EVR-P2-0004;EVR-P2-0001
+loyalty,2880,1440,1440,Sales proceed and points credited later; reason: loyalty does not block card sales,EVR-P2-0005;EVR-P2-0004
+warehouse_fulfilment,1440,480,60,Preloaded picks continue; reason: dispatch needs system links once backlog clears,EVR-P2-0005;EVR-P2-0004
+payroll,2880,1440,1440,Pay run on its calendar date; reason: calendar driven and not revenue driven,EVR-P2-0005;EVR-P2-0004
