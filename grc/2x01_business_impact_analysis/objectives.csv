@@ -1,7 +1,7 @@
 process_id,mtpd_minutes,rto_minutes,rpo_minutes,min_service,evidence_id
-store_payments,480,120,15,Capped offline card sales plus on-site gift-card auth at 20 stores; reason: 5 stores have offline disabled,EVR-P2-0005;EVR-P2-0004;EVR-P2-0002;EVR-P2-0003;EVR-P2-0001
-ecommerce,720,180,15,Orders queued and paid later; reason: checkout needs payment gateway and inventory sync,EVR-P2-0005;EVR-P2-0004;EVR-P2-0001
-click_collect,720,240,60,Manual handover of reserved orders; reason: reservation needs inventory sync,EVR-P2-0005;EVR-P2-0004;EVR-P2-0001
-loyalty,2880,1440,1440,Sales proceed and points credited later; reason: loyalty does not block card sales,EVR-P2-0005;EVR-P2-0004
-warehouse_fulfilment,1440,480,60,Preloaded picks continue; reason: dispatch needs system links once backlog clears,EVR-P2-0005;EVR-P2-0004
-payroll,2880,1440,1440,Pay run on its calendar date; reason: calendar driven and not revenue driven,EVR-P2-0005;EVR-P2-0004
+store_payments,480,120,15,Capped offline card sales plus on-site gift-card auth at 20 stores; reason: 5 stores have offline disabled; RTO set from business tolerance and not from the 260 min timed restore; measured restore 260 min exceeds 120 min RTO so a capability gap remains,EVR-P2-0005;EVR-P2-0004;EVR-P2-0002;EVR-P2-0003;EVR-P2-0001
+ecommerce,720,180,15,Orders queued and paid later; reason: checkout needs payment gateway and inventory sync; RTO set from business tolerance and not from the 260 min timed restore; 260 min restore exceeds 180 min RTO so a gap remains,EVR-P2-0005;EVR-P2-0004;EVR-P2-0001
+click_collect,720,240,60,Manual handover of reserved orders; reason: reservation needs inventory sync; RTO set from business tolerance and not from the 260 min timed restore; 260 min restore exceeds 240 min RTO so a gap remains,EVR-P2-0005;EVR-P2-0004;EVR-P2-0001
+loyalty,2880,1440,1440,Sales proceed and points credited later; reason: loyalty does not block card sales; RTO set from business tolerance and not from the 260 min timed restore,EVR-P2-0005;EVR-P2-0004
+warehouse_fulfilment,1440,480,60,Preloaded picks continue; reason: dispatch needs system links once backlog clears; RTO set from business tolerance and not from the 260 min timed restore,EVR-P2-0005;EVR-P2-0004
+payroll,2880,1440,1440,Pay run on its calendar date; reason: calendar driven and not revenue driven; RTO set from business tolerance and not from the 260 min timed restore,EVR-P2-0005;EVR-P2-0004
