@@ -1,72 +1,71 @@
 # Oriana Retail Group: Risk Treatment Plan
 
-## 1. Decision summary
+## 1. Decision
 
-- **Total proposed:** EUR 1,200,000 across ten options (T01 to T10).
-- **Approved ceiling:** EUR 600,000 (D02).
-- **Recommended for funding:** T01, T04, T02, T03, T05, for **EUR 529,000**. EUR 71,000 stays unallocated.
-- **Deferred:** T09, T08, T07, T06, T10, for EUR 671,000.
-- **Executed:** T01's MFA enforcement change was approved by the CIO and applied (RFC-P4-0003). The post-change export EVR-P4-0002 shows 28 of 28 in-scope identities registered and enforced.
-- **Not yet decided:** funding approvals for T04, T02, T03 and T05, and acceptance of the residual exposure. This plan proposes them. It does not grant them.
-
-- **Residual-risk status:** pending for all ten options and accepted for none. Each row in section 3 names the acceptance authority and the reason. Pending is the final recorded status of this plan until that authority signs (D03), and a proposal cannot convert it to accepted.
-
-## 2. Basis
-
-| Input | Source |
+| Item | Value |
 |---|---|
-| Costs, lead times, reduction percentages, overlap groups, authority | `data/treatment_options.csv` |
-| Annual loss ranges | P3 `ranges.csv` |
-| Ranking and incremental benefit | `value.csv` |
-| Ceiling / delegation / warranty / peak rule | D02 / D03 / D04 / D05 |
-| MFA state before and after | EVR-P4-0001, EVR-P4-0002 |
+| Approved ceiling (D02) | EUR 600,000 |
+| Total proposed (T01 to T10) | EUR 1,200,000 |
+| **Funded** | **T01, T04, T02, T03, T05: EUR 529,000** (EUR 71,000 held as contingency within the ceiling) |
+| **Deferred** | **T09, T08, T07, T06, T10: EUR 671,000** |
+| Executed change | T01 MFA enforcement: CIO-approved and applied (RFC-P4-0003); 28 of 28 in-scope identities enforced (EVR-P4-0002) |
+| Funding approval | T01 approved by the CIO. T04, T02, T03, T05 submitted to their service executives (D03) |
+| Residual risk | Every option and every retained scenario has a named acceptance authority and a recorded status. **Status is Pending for all of them: none is accepted until that authority signs** (D03). |
 
-**Dates.** T01 dates are actual, from RFC-P4-0003. The pack gives lead times but no start dates, so the other dates assume a proposed programme start of **2026-12-21** (a planning assumption for approvers to confirm or change). Completion is start date plus lead time. The pre-peak window is about 56 days, ending about **2027-02-15** on this assumption. If the start moves, every proposed date moves with it.
+Sources: `data/treatment_options.csv` (costs, lead times, percentages, overlap, authority); P3 `ranges.csv` (annual loss); `value.csv` (ranking and incremental benefit); D02 to D06; EVR-P4-0001, RFC-P4-0003, EVR-P4-0002.
 
-**Scenario mapping.** `credential_stuffing` is mapped to P3 `loyalty_credential_abuse`, `supplier_event` to `supplier_incident`, and `ransomware` to `warehouse_ransomware`. `customer_identity` (T01) has no matching P3 scenario.
+**Dates.** T01 dates are actual. The pack gives lead times but no start dates, so the other dates use a proposed programme start of **2026-12-21**. Completion is start plus lead time. The pre-peak window is about 56 days, ending about **2027-02-15**.
 
-## 3. The ten options
+**Scenario mapping to P3.** `credential_stuffing` to `loyalty_credential_abuse`, `supplier_event` to `supplier_incident`, `ransomware` to `warehouse_ransomware`. `customer_identity` (T01) has no P3 scenario.
 
-"Residual" is the modelled annual loss left in the option's P3 scenario once the funded set for that scenario is complete.
+## 2. Ten-option decision register
 
-| Rank | Option | Cost (EUR) | Decision | Owner | Approval | Start | Completion | Lead time | Reason | Interim control (proposed) | Overlap / dependency | Residual exposure (EUR per year) | Residual-risk status and reason |
-|---|---|---:|---|---|---|---|---|---:|---|---|---|---|---|
-| 1 | T01 MFA enforcement | 85,000 | Funded, change applied | CIO | **Approved by CIO**, RFC-P4-0003 | Executed 2026-12-16 17:37 UTC | Post-check passed 2026-12-16; recorded effective date 2026-10-28 (see section 4) | 28 days (proposal estimate) | Warranty condition in D04; 9 of 28 identities were not enforced | Re-run the enforcement export before binding and monthly after | New admin or remote-access identities must be enforced on creation | No EUR estimate (no matching P3 scenario); 0 of 28 in-scope identities unenforced after RFC-P4-0003 (EVR-P4-0002); identities outside the two populations not assessed | **PENDING** acceptance by CIO as service executive. Reason: enforcement is verified, but compromise of MFA-protected accounts and identities outside the two populations remain possible, and the effective-date gap in section 4 is unresolved |
-| 2 | T04 Restore hardening | 118,000 | Funded | Service executive, payment | Pending: service executive approval required (D03) | 2026-12-21 (proposed) | 2027-02-08 (proposed) | 49 days | Largest modelled benefit that can complete before peak | Rehearse manual trading and escalation for a payment outage until Day 49 | First control on `payment_outage` | 452,614 to 2,049,019 after T04 alone | **PENDING** acceptance by payment service executive, escalating to CFO as major exposure. Reason: up to EUR 2,049,019 a year remains after T04 alone, and funding approval has not been given |
-| 3 | T02 Payment failover | 165,000 | Funded | Service executive, payment | Pending: service executive approval required (D03) | 2026-12-21 (proposed) | 2027-03-15 (proposed) | 84 days | Large modelled benefit after T04 | T04 plus manual trading procedure through peak; no failover credit at peak | Applied to the risk remaining after T04 | 294,199 to 1,331,863 after T04 and T02, **post-peak only** | **PENDING** acceptance by payment service executive, escalating to CFO as major exposure. Reason: completes after peak, so peak-season risk is retained and up to EUR 1,331,863 a year remains after completion |
-| 4 | T03 Bot and abuse mitigation | 92,000 | Funded | Service executive, loyalty | Pending: service executive approval required (D03) | 2026-12-21 (proposed) | 2027-01-25 (proposed) | 35 days | Completes before peak; strongest AUTH-LO control | Manual review of unusual loyalty redemptions until Day 35 | AUTH-LO with T07; percentages not added | 0 to 104,781 | **PENDING** acceptance by loyalty service executive within delegation. Reason: T03 reduces credential abuse by an assumed 39%, leaving up to EUR 104,781 a year |
-| 5 | T05 Supplier incident response | 69,000 | Funded | Service executive, third party | Pending: service executive approval required (D03) | 2026-12-21 (proposed) | 2027-01-20 (proposed) | 30 days | Completes before peak at moderate cost | Confirm supplier emergency contacts and escalation route now | None declared | 0 to 224,929 | **PENDING** acceptance by third-party service executive within delegation. Reason: T05 reduces supplier incident loss by an assumed 18%, leaving up to EUR 224,929 a year |
-| 6 | T09 Peak-season POS renewal | 137,000 | Deferred | Service executive, POS | Not approved for funding; residual acceptance pending at the D03 tier | Deferred; review 2026-12-21 | 2027-03-29 if funded on 2026-12-21 | 98 days | Cannot complete before peak (D01, D05). Pre-peak benefit: none. Post-peak benefit if funded after T04 and T02: 47,072 to 213,098 | Freeze non-essential POS changes through peak; spares and manual sale procedure | Third control on `payment_outage`; benefit depends on T04 and T02 | 294,199 to 1,331,863 (payment residual with T04 and T02 funded, T09 deferred) | **PENDING** acceptance by POS service executive, escalating to CFO as major exposure. Reason: deferred because it cannot complete before peak, so its share of the payment-outage residual is retained |
-| 7 | T08 Warehouse isolation | 143,000 | Deferred | Service executive, warehouse | Not approved for funding; residual acceptance pending at the D03 tier | Deferred; review 2026-12-21 | 2027-02-22 if funded on 2026-12-21 | 63 days | Misses the pre-peak window; low-confidence scenario with a zero low bound | Review warehouse remote access and confirm offline backups | Shares `ransomware` with T06 | 0 to 197,405 (untreated) | **PENDING** acceptance by warehouse service executive within delegation, or committee if outside appetite. Reason: deferred for lead time and low-confidence benefit, so up to EUR 197,405 a year is untreated |
-| 8 | T07 Loyalty fraud rules | 79,000 | Deferred | Service executive, loyalty | Not approved for funding; residual acceptance pending at the D03 tier | Deferred; review 2026-12-21 | 2027-01-28 if funded on 2026-12-21 | 38 days | Same pathway as funded T03; incremental benefit only 0 to 27,243 | Monitor redemption anomalies under T03 | AUTH-LO with T03; do not sum 39% and 26% | 0 to 104,781 (loyalty residual with T03 funded, T07 deferred) | **PENDING** acceptance by loyalty service executive within delegation. Reason: deferred because it overlaps funded T03, so the loyalty residual of up to EUR 104,781 a year is retained |
-| 9 | T06 Store segmentation | 174,000 | Deferred | Service executive, store network | Not approved for funding; residual acceptance pending at the D03 tier | Deferred; review 2026-12-21 | 2027-04-12 if funded on 2026-12-21 | 112 days | Highest cost, longest lead time, misses peak | Change freeze and store isolation playbook for peak | After T08; `warehouse_ransomware` is only a proxy for store-network risk | 0 to 197,405 (untreated, proxy) | **PENDING** acceptance by store network service executive, or committee if outside appetite. Reason: deferred for cost and a 112-day lead time, so store-network ransomware exposure is untreated |
-| 10 | T10 SIEM analytics | 138,000 | Deferred | Service executive, monitoring | Not approved for funding; residual acceptance pending at the D03 tier | Deferred; review 2026-12-21 | 2027-02-14 if funded on 2026-12-21 | 55 days | Lowest modelled value per euro (0 to 22,004 after T03) | Manual review of authentication alerts through peak | Same scenario as T03 and T07 | 0 to 104,781 (loyalty residual with T03 funded, T10 deferred) | **PENDING** acceptance by monitoring service executive within delegation. Reason: deferred for lowest modelled value per euro, so detection is not improved and the loyalty residual is retained |
+Residual exposure is modelled annual loss in EUR left in the option's P3 scenario.
 
-## 4. MFA enforcement change: evidence
+| ID | Option | Disposition | Cost (EUR) | Business owner | Approval | Start | Completion | Lead time (days) | Reason for disposition | Interim control | Overlap / dependency | Residual exposure (EUR/yr) | Residual risk: status and reason |
+|---|---|---|---:|---|---|---|---|---:|---|---|---|---|---|
+| T01 | MFA enforcement | **Funded** | 85,000 | CIO | Approved, CIO, RFC-P4-0003 | 2026-12-16 (executed) | 2026-12-16 (post-check passed) | 28 | Insurance warranty (D04); 9 of 28 identities were not enforced (EVR-P4-0001) | Monthly enforcement export | CIO approval; new identities enforced on creation | Not estimated in EUR (no P3 scenario); 0 of 28 unenforced | **Pending**, CIO. Reason: identities outside the two populations and the effective-date gap (section 4) remain |
+| T04 | Restore hardening | **Funded** | 118,000 | Payment service executive | Pending, payment service executive | 2026-12-21 | 2027-02-08 | 49 | Largest modelled benefit that completes before peak | Manual trading and escalation drill until 2027-02-08 | First control on payment outage | 452,614 to 2,049,019 | **Pending**, CFO (major exposure). Reason: payment outage remains material after T04 |
+| T02 | Payment failover | **Funded** | 165,000 | Payment service executive | Pending, payment service executive | 2026-12-21 | 2027-03-15 | 84 | Large benefit after T04; post-peak only | T04 and manual trading through peak | Applied after T04 | 294,199 to 1,331,863 after completion | **Pending**, CFO (major exposure). Reason: no failover during peak; material loss remains after completion |
+| T03 | Bot and abuse mitigation | **Funded** | 92,000 | Loyalty service executive | Pending, loyalty service executive | 2026-12-21 | 2027-01-25 | 35 | Completes before peak; strongest AUTH-LO control | Manual review of unusual redemptions until 2027-01-25 | AUTH-LO with T07; percentages not added | 0 to 104,781 | **Pending**, loyalty service executive. Reason: residual is within service delegation |
+| T05 | Supplier incident response | **Funded** | 69,000 | Third-party service executive | Pending, third-party service executive | 2026-12-21 | 2027-01-20 | 30 | Completes before peak at low cost | Supplier emergency contacts confirmed now | None declared | 0 to 224,929 | **Pending**, third-party service executive. Reason: residual is within service delegation |
+| T09 | Peak-season POS renewal | **Deferred** | 137,000 | POS service executive | Deferral recommended | Review 2027-03-15 | 2027-03-29 if funded 2026-12-21 | 98 | Cannot finish before peak: no pre-peak benefit; post-peak benefit 47,072 to 213,098 | POS change freeze; spares; manual sale procedure | Third control on payment outage, after T04 and T02 | Within payment residual 294,199 to 1,331,863 | **Pending**, CFO (major exposure). Reason: payment-outage share retained through peak |
+| T08 | Warehouse isolation | **Deferred** | 143,000 | Warehouse service executive | Deferral recommended | Review 2027-03-15 | 2027-02-22 if funded 2026-12-21 | 63 | Misses pre-peak window; low-confidence scenario | Review warehouse remote access; confirm offline backups | Shares ransomware scenario with T06 | 0 to 197,405 | **Pending**, warehouse service executive; committee if outside appetite. Reason: untreated, low-confidence range |
+| T07 | Loyalty fraud rules | **Deferred** | 79,000 | Loyalty service executive | Deferral recommended | Review 2027-03-15 | 2027-01-28 if funded 2026-12-21 | 38 | Overlaps funded T03; incremental 0 to 27,243 only | Anomaly monitoring under T03 | AUTH-LO with T03 | Within loyalty residual 0 to 104,781 | **Pending**, loyalty service executive. Reason: small incremental benefit retained |
+| T06 | Store segmentation | **Deferred** | 174,000 | Store network service executive | Deferral recommended | Review 2027-03-15 | 2027-04-12 if funded 2026-12-21 | 112 | Highest cost; longest lead time; misses peak | Change freeze; store isolation playbook | After T08; ransomware scenario is a proxy | 0 to 197,405 (proxy) | **Pending**, store network service executive; committee if outside appetite. Reason: untreated, proxy estimate |
+| T10 | SIEM analytics | **Deferred** | 138,000 | Monitoring service executive | Deferral recommended | Review 2027-03-15 | 2027-02-14 if funded 2026-12-21 | 55 | Lowest modelled value per euro (0 to 22,004 after T03) | Manual review of authentication alerts | Same scenario as T03 and T07 | Within loyalty residual 0 to 104,781 | **Pending**, monitoring service executive. Reason: detection not improved; loyalty residual retained |
+
+## 3. Retained scenarios with no option in the register
+
+No option among T01 to T10 addresses these P3 scenarios. They are retained, with this disposition:
+
+| P3 scenario | Disposition | Residual exposure (EUR/yr) | Business owner | Residual risk: status and reason | Reconsideration trigger |
+|---|---|---|---|---|---|
+| Gift-card fraud | **Retained**; treatment options to be requested for the next cycle | 360,984 to 2,163,725 | Finance service executive (gift-card liability) | **Pending**, CFO (major exposure). Reason: no option in the register; insurance sub-limit EUR 400,000 is unbound | Any gift-card fraud incident, or a costed option |
+| Cloud replica exposure | **Retained**; treatment options to be requested for the next cycle | 474,397 to 2,412,395 | CIO | **Pending**, CFO (major exposure); committee if outside appetite. Reason: no option in the register | Any exposure finding, or a costed option |
+
+The EUR 71,000 held within the ceiling is available for a first option on either scenario once one is costed.
+
+## 4. MFA enforcement change (T01)
 
 | Step | Record | Result |
 |---|---|---|
-| State before | EVR-P4-0001, 2026-12-15 23:40:50 UTC | 28 in scope, 25 registered, **19 enforced** |
-| Routed to the CISO | RFC-P4-0001 | **Rejected**: outside the CISO's delegated authority |
-| Submitted with no approver | RFC-P4-0002 | **Rejected**: no approver selected |
-| Routed to the CIO | RFC-P4-0003, 2026-12-16 17:37:04 UTC | **Approved and applied**; post-implementation check passed |
-| State after | EVR-P4-0002, 2026-12-16 17:37:04 UTC; population hash `c1c18707e4bbe4e601f469819357ec7e57f5e0ba88114e1c109879b3ad6e5f00` | 28 in scope, 28 registered, **28 enforced, 0 not enforced** |
+| Before | EVR-P4-0001, 2026-12-15 23:40:50 UTC | 28 in scope; 25 registered; **19 enforced** |
+| Routed to CISO | RFC-P4-0001 | Rejected: outside the CISO's delegated authority |
+| No approver | RFC-P4-0002 | Rejected: no approver selected |
+| Routed to CIO | RFC-P4-0003, 2026-12-16 17:37:04 UTC | Approved, applied, post-implementation check passed |
+| After | EVR-P4-0002, 2026-12-16 17:37:04 UTC; hash `c1c18707e4bbe4e601f469819357ec7e57f5e0ba88114e1c109879b3ad6e5f00` | 28 in scope; 28 registered; **28 enforced; 0 not enforced** |
 
-- **Populations:** 12 privileged administrators and 20 remote-access identities, 4 in both groups, 28 unique identities.
-- **Rollback, as submitted:** "Revert Conditional MFA policy to pre-change snapshot EVR-P4-0001; IAM lead executes within 30 min; CIO notified". A rollback takes Oriana out of compliance with the warranty, so the insurer and the CRO would need to be told.
-- **Dependencies:** CIO approval; every in-scope identity able to complete MFA; a process that enforces MFA on new admin and remote-access identities.
+- **Populations:** 12 privileged administrators and 20 remote-access identities; 4 are in both; 28 unique.
+- **Rollback (as submitted):** revert the MFA policy to the pre-change state recorded in EVR-P4-0001; the IAM lead executes within 30 minutes; the CIO is notified. A rollback breaks the warranty, so the insurer and CRO must be told.
+- **Dependencies:** CIO approval; all in-scope users able to complete MFA; enforcement applied to new admin and remote-access identities.
+- **Timing limitation:** the request recorded a planned effective date of **2026-10-28**, before the assumed inception of **2026-11-01**, and the lab's warranty check passed. The system timestamps show execution on **2026-12-16**. The evidence does not show enforcement between 2026-10-28 and 2026-12-16. Before a policy is bound, inception must follow the verified enforcement time, or the position must be disclosed to the insurer. The 2026-11-01 date is an authored lab assumption; D04 gives no date.
 
-### Timing limitation
+## 5. Residual exposure for the programme
 
-The change request recorded a planned effective date of **2026-10-28**, before the assumed policy inception of **2026-11-01**. The system timestamps show that approval, execution and the post-change export all happened on **2026-12-16**.
+Modelled annual loss in EUR.
 
-The lab's warranty check passed on the recorded effective date. The evidence does **not** show that MFA was enforced on any day between 2026-10-28 and 2026-12-16. If a real policy had incepted on 2026-11-01, the warranty would not have been met on that date. Before any policy is bound, inception must be set after the verified enforcement time, or the position must be disclosed to the insurer. The 2026-11-01 inception date is itself an authored assumption; D04 is a quote with no date.
-
-## 5. Residual exposure for the whole programme
-
-Modelled annual loss in EUR, from P3 ranges and the funded percentages.
-
-| P3 scenario | Before | At peak (T04, T03, T05 complete) | Post-peak (T02 also complete) |
+| P3 scenario | Before | At peak (T01, T04, T03, T05 complete) | Post-peak (T02 also complete) |
 |---|---|---|---|
 | Payment outage | 587,811 to 2,661,064 | 452,614 to 2,049,019 | 294,199 to 1,331,863 |
 | Gift-card fraud | 360,984 to 2,163,725 | 360,984 to 2,163,725 | 360,984 to 2,163,725 |
@@ -76,26 +75,22 @@ Modelled annual loss in EUR, from P3 ranges and the funded percentages.
 | Supplier incident | 0 to 274,304 | 0 to 224,929 | 0 to 224,929 |
 | **Sum of ranges** | **1,423,192 to 7,880,665** | **1,287,995 to 7,152,254** | **1,129,580 to 6,435,098** |
 
-How to read this:
-- The "at peak" column assumes T04, T03 and T05 are approved early enough to finish inside the window. T04 needs 49 of the roughly 56 days, so approval cannot slip by more than about a week.
-- The sums add the low ends and the high ends across scenarios. They are simple bounds, not a portfolio loss distribution.
-- The reduction percentages are synthetic case assumptions (D01), and three P3 scenarios are low confidence.
-- **Gift-card fraud and cloud replica exposure have no proposed treatment at all.** They need a named owner and a separate decision.
-- The insurance quote is not credited against any figure here. It is unbound, and carries a EUR 150,000 deductible, a 12-hour waiting period, a EUR 400,000 payment-fraud sub-limit and exclusions (D04).
+- The peak column assumes T04, T03 and T05 are approved by 2026-12-21. T04 needs 49 of the 56 days, so approval can slip by about a week at most.
+- Sums add low ends and high ends. They are bounds, not a loss distribution.
+- Reduction percentages are synthetic case assumptions (D01); three P3 scenarios are low confidence.
+- Insurance is not credited. The quote is unbound, with a EUR 150,000 deductible, a 12-hour waiting period, a EUR 400,000 payment-fraud sub-limit and exclusions (D04).
 
-## 6. Residual acceptance and open actions
+## 6. Acceptance record
 
-| Action | Who | Status |
-|---|---|---|
-| Approve funding for T04, T02, T03, T05 | Service executives, within delegation (D03) | Pending |
-| Accept major residual financial exposure | CFO (D03) | Pending |
-| Approve any breach of risk appetite | Committee (D03) | Pending |
-| Record the operations director's objection and route it to the correct acceptance tier (D06) | CRO | Pending |
-| Assign owners for gift-card fraud and cloud replica exposure | CRO | Open |
-| Resolve the effective-date gap before binding insurance | CFO with CIO | Open |
+| Acceptance | Authority (D03) | Covers | Status | Expiry and trigger |
+|---|---|---|---|---|
+| Residual within service delegation | Service executives | T03, T05, T07, T08, T10 rows | Pending signature | 2027-03-15 review, or any related incident |
+| Major financial exposure | CFO | T01, T04, T02, T09 rows; gift-card fraud; cloud replica exposure | Pending signature | 2027-03-15 review, or loss estimates change |
+| Appetite breach | Committee | Any row the CFO rules outside appetite (T08, T06, cloud replica exposure) | Pending signature | Next committee meeting |
+| Operations director objection (D06) | Recorded; routed to the CFO | Payment outage | Objection noted; the director is not the acceptance authority for a major exposure | Resolved by the CFO decision above |
 
-Each acceptance needs a named expiry, assumptions, a treatment owner and a reconsideration trigger (D03).
+Each acceptance must record a named expiry, assumptions, treatment owner and reconsideration trigger (D03).
 
 ## 7. Handover to P5
 
-The funded set carried into the Peak Season simulation is **T01, T04, T02, T03 and T05 (EUR 529,000)**. For peak itself, credit only controls that are complete before peak: T01 (applied), and T04, T03 and T05 if approved in time. T02 must not be credited as peak-season mitigation.
+Funded set for the Peak Season simulation: **T01, T04, T02, T03, T05 (EUR 529,000)**. At peak, credit only T01 (applied) and T04, T03, T05 (if approved by 2026-12-21). Do not credit T02 or T09 as peak-season mitigation.
