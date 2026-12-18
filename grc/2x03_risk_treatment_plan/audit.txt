@@ -1,7 +1,8 @@
 INTERNAL AUDITOR'S INTERVIEW: Oriana Retail Group P4 (Half the Budget / The Warranty)
 
-Each answer has three parts: a short claim, the record or file where the auditor can check it, and a limitation.
+Each answer has three parts: a claim, the record or file where the auditor can check it, and a limitation.
 Evidence and change IDs are portal records from 2026-12-15 and 2026-12-16. The files named are in my submission folder.
+No approval, signature or receipt is claimed anywhere in this audit unless a portal record is cited for it.
 
 1. Which source establishes the scope of the full evidence population?
 Claim: The scope receipt of EVR-P4-0001 shows both populations (admin and remote_access), detail registration plus enforcement, and 28 rows. That is 12 privileged administrators and 20 remote-access identities, with 4 in both groups counted once.
@@ -14,12 +15,12 @@ Reference: The evidence form defaults (kind=MFA_ENFORCEMENT) against EVR-P4-0001
 Limitation: I did not submit the narrow request, so this is read from the form defaults and the full export, not from a recorded narrow export.
 
 3. Which record most clearly contradicts a manager's or an old report's statement?
-Claim: EVR-P4-0001 contradicts the view that registered means protected. 25 of 28 were registered but only 19 were enforced, and D04 says registration alone does not meet the warranty. RFC-P4-0001 contradicts the assumption that the CISO can approve the MFA change: it was rejected as outside the CISO's delegated authority.
+Claim: EVR-P4-0001 contradicts the view that registered means protected. 25 of 28 were registered but only 19 were enforced, and D04 says registration alone does not meet the warranty. RFC-P4-0001 contradicts the assumption that the CISO can approve the MFA change: the portal rejected it as outside the CISO's delegated authority.
 Reference: EVR-P4-0001; D04; RFC-P4-0001.
-Limitation: No named manager in the pack claims MFA is complete. The contradiction is with the registration-only view and the brief's "plausible-looking" approver, not with a signed statement.
+Limitation: No named manager in the pack claims MFA is complete. The contradiction is with the registration-only view and the brief's plausible-looking approver, not with a quoted statement.
 
 4. Which business asset or process carries the material consequence, and why?
-Claim: Store payments, through the payment-outage scenario. It has the largest P3 range (EUR 587,811 to 2,661,064 a year). It keeps the largest funded residual at peak (EUR 452,614 to 2,049,019), because T02 and T09 finish after peak. P2 found a 260-minute restore against a 120-minute RTO.
+Claim: Store payments, through the payment-outage scenario. It has the largest P3 range (EUR 587,811 to 2,661,064 a year). It keeps the largest residual at peak (EUR 452,614 to 2,049,019), because T02 and T09 finish after peak. P2 measured a 260-minute restore against a 120-minute RTO.
 Reference: ranges.csv (payment_outage); value.csv (T04, T02, T09); plan.md section 6; acceptance.md memo A1.
 Limitation: Gift-card fraud and cloud replica exposure have similar high ends but no treatment option, so their consequence is untreated rather than smaller.
 
@@ -34,17 +35,17 @@ Reference: value.csv; plan.md section 1 (scenario mapping); D01; D05.
 Limitation: I did not run a sensitivity test on the percentages themselves. customer_identity (T01) has no P3 scenario, so T01 has no euro value.
 
 7. Which person has decision or acceptance authority, and which delegation proves it?
-Claim: The CIO approves the MFA change: the option record names the CIO, and the portal approved RFC-P4-0003 routed to the CIO while rejecting the CISO. For residual risk, D03 gives acceptance to service executives within their tier, the CFO for major financial exposures, and the committee for appetite breaches. The CRO owns the method.
-Reference: data/treatment_options.csv (authority column); RFC-P4-0001; RFC-P4-0003; D02; D03; acceptance.md section 2.
-Limitation: D03 names no euro threshold for "major", so my EUR 1M high-end cut-off is an assumption for the CRO to confirm. No acceptance has been signed. Every memo in acceptance.md is pending.
+Claim: D03 sets the delegation. Service executives accept residual risk within their delegated tier. The CFO approves major financial exposures. The committee approves appetite breaches. The CRO owns the method and does not accept risk. An acceptance needs a named expiry, assumptions, a treatment owner and a reconsideration trigger. For the MFA change the option record names the CIO, and the portal approved RFC-P4-0003 routed to the CIO while rejecting the CISO in RFC-P4-0001. Insurance does not change who decides. D04 is an unbound proposal: limit EUR 3m, deductible EUR 150k, business-interruption waiting period 12 h, payment-fraud sub-limit EUR 400k, exclusions for state-backed cyber operations and out-of-scope losses, and a warranty that MFA is ENFORCED, not merely registered, for all remote-access and privileged administrators before inception. Insurance shares loss above the deductible. It does not reduce exposure, so it is not an acceptance. Routing in acceptance.md follows these tiers: payment outage, gift-card fraud and cloud replica to the CFO; warehouse ransomware and loyalty credential abuse to their service executives.
+Reference: data/treatment_options.csv (authority column); RFC-P4-0001; RFC-P4-0003; D02; D03; D04; acceptance.md section 2.
+Limitation: This answer relies on D03 and D04 as written, not on any approval. acceptance.md records proposals addressed to named authorities, and I do not claim that any has been given. D03 names no euro threshold for "major", so the EUR 1M high-end cut-off is my assumption for the CRO to confirm.
 
 8. Which decoy or alternative explanation did you reject, on what evidence?
-Claim: I rejected six. (a) The CISO as approver: RFC-P4-0001 was rejected. (b) Registration as enforcement: EVR-P4-0001 and D04. (c) Adding T03 and T07 (39% plus 26%): same AUTH-LO group, so T07 was valued only after T03. (d) T09 as peak mitigation: a 98-day lead time against a window of about 56 days. (e) Insurance as risk reduction: the D04 quote is unbound, with a deductible, sublimits, a waiting period and exclusions. (f) The operations director's refusal as a decision: D02, D03 and D06.
+Claim: I rejected six. (a) The CISO as approver: RFC-P4-0001 was rejected. (b) Registration as enforcement: EVR-P4-0001 and D04. (c) Adding T03 and T07 (39% plus 26%): same AUTH-LO group, so T07 was valued only after T03. (d) T09 as peak mitigation: a 98-day lead time against a window of about 56 days. (e) Insurance as risk reduction: the D04 quote is unbound, and its EUR 150k deductible, EUR 400k payment-fraud sub-limit, 12 h waiting period and exclusions mean it shares loss rather than removing exposure. (f) The operations director's refusal as a decision: D02, D03 and D06 give that decision to the delegated authorities.
 Reference: RFC-P4-0001; EVR-P4-0001; D04; value.csv; D01; D05; D06; memo-owner.md.
 Limitation: The pack names T09 as the only option that misses peak. By lead time, T02, T08 and T06 also miss the window, and I treated them that way. This goes beyond the pack's statement.
 
 9. Which limitation must be disclosed before a board decision?
-Claim: The MFA change recorded a planned effective date of 2026-10-28, but the RFC and export timestamps are 2026-12-16. The evidence does not show enforcement before the assumed 2026-11-01 inception. Also: the inception date is an authored assumption; start dates in plan.md assume a 2026-12-21 programme start; the treatment percentages are synthetic; no residual acceptance has been signed; gift-card fraud and cloud replica exposure have no treatment option.
+Claim: The MFA change recorded a planned effective date of 2026-10-28, but the RFC and export timestamps are 2026-12-16. The evidence does not show enforcement before the assumed 2026-11-01 inception. Also: the inception date is an authored assumption; start dates in plan.md assume a 2026-12-21 programme start; the treatment percentages are synthetic; residual acceptance is proposed to the D03 authorities and not claimed as given; gift-card fraud and cloud replica exposure have no treatment option.
 Reference: RFC-P4-0003; EVR-P4-0002; plan.md sections 1, 4 and 5; acceptance.md.
 Limitation: The lab's warranty check passed on the recorded date. A real insurer would judge the actual enforcement time, which this evidence places after inception.
 
@@ -61,4 +62,4 @@ Limitation: These are conditional statements. I have no evidence yet for any of 
 12. Which file would you hand to the next risk analyst, and what still needs verification?
 Claim: plan.md. It carries the funded set (T01, T04, T02, T03, T05 for EUR 529,000), the evidence chain, the residual tables and the monitoring handoff to P5. With it: value.csv and acceptance.md.
 Reference: plan.md; value.csv; acceptance.md; memo-owner.md.
-Limitation: Still to verify: CFO and service-executive signatures on the acceptances; funding approvals for T04, T02, T03 and T05; the actual MFA effective time against inception; the materiality threshold and appetite statement; real start dates; costed options for gift-card fraud and cloud replica exposure. The README.md that inventories these files has not been written yet.
+Limitation: Still to verify: the D03 authorities' decisions on the proposed acceptances; funding approvals for T04, T02, T03 and T05; the actual MFA effective time against inception; the materiality threshold and appetite statement; real start dates; costed options for gift-card fraud and cloud replica exposure.
