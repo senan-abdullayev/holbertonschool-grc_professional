@@ -1,0 +1,16 @@
+controlId,ISOAnnexARef,CISSafeguard,testMethod,population,period,source,evidenceId,owner,reliability,coverage,result,limitation
+C01,6.5,5.1,EXAMINE,HR leavers emp+contractor,H1-2026,HR roster,EVR-P4-0001,People Operations,high,28/28,effective,Default view employee-only (25)
+C02,5.18,6.2,TEST,28 leavers,H1-2026,AD,EVR-P4-0002,Service Desk Manager,high,28/28,effective,Date granularity only; disabled leave+1d (PERSON-016 same day)
+C03,5.16,6.7,TEST,28 leavers,H1-2026,IdP,EVR-P4-0003,Service Desk Manager,high,28/28,effective,IdP does not prove RMM state
+C04,8.2,6.2,TEST,28 leaver RMM accounts,H1-2026,RMM console,EVR-P4-0004,Service Delivery Head,high,27/28,exception,HA-RMM-016 enabled at 2026-07-04
+C05,5.15,5.1,TEST,4 local leaver RMM accounts,H1-2026,RMM console,EVR-P4-0004,Service Delivery Head,high,4/4,effective,Small population
+C06,8.5,6.3,EXAMINE,82 IdP accounts,H1-2026,IdP,EVR-P4-0003,Service Desk Manager,medium,82/82,partial,Registration is not enforcement
+C07,5.18,6.2,EXAMINE,25 JML tickets vs 28 leavers,H1-2026,Service desk,EVR-P4-0007;EVR-P4-0001,Service Desk Manager,high,25/28,gap,PERSON-026..028 have no ticket in the frame
+C08,5.33,8.2,EXAMINE,25 ticket attachments,H1-2026,Service desk,EVR-P4-0008,Service Desk Manager,low,20/25 dated,partial,Screenshots only claim a state; 5 missing; ATT-JML-016 contradicts RMM
+C09,5.37,6.2,INTERVIEW,1 case PERSON-016,H1-2026,Walkthrough,EVR-P4-0006,Service Delivery Head,low,1 case,design only,Claim contradicted by EVR-P4-0004
+C10,8.13,11.2,EXAMINE,13 backup jobs,H1-2026,Backup console,EVR-P4-0005,Service Delivery Head,medium,13/13,effective,Job success is not recovery
+C11,8.13,11.5,TEST,13 restore tests,H1-2026,Backup console,EVR-P4-0005,Service Delivery Head,high,11/13,exception,RESTORE-004 and -009 failed
+C12,5.30,11.1,EXAMINE,Restore standard,H1-2026,Pack D02,D02,Service Delivery Head,low,0 RTO records,not evidenced,No elapsed time or signoff
+C13,8.8,7.5,EXAMINE,Client host scans,H1-2026,Pack D03,D03,Security Team Lead,low,0 hosts,not evidenced,No scan export in portal; policy is design only
+C14,8.8,7.7,EXAMINE,Vulnerability fixes,H1-2026,Pack D03,D03,Security Team Lead,low,0 findings,not evidenced,Policy text only
+C15,5.36,6.2,EXAMINE,Leaver exceptions,H1-2026,RMM console,EVR-P4-0004,Service Delivery Head,high,0/1 logged,exception,No nonconformity for HA-RMM-016
