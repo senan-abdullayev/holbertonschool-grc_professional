@@ -1,0 +1,94 @@
+controlId,applicable,reasonType,reason,sourceId,implementationStatus,evidenceId,owner,decisionDate,reviewDate
+5.1,true,obligation,OB-03 requires an ISO/IEC 27001 certificate within 12 months; certification needs approved policies,OB-03,implemented,SD-OP-031,ISMS Manager,2026-12-21,2027-12-21
+5.2,true,obligation,NIS2 Art. 20 (OB-07) makes the management body accountable; roles must be assigned,OB-07,not-evidenced,,Managing Director,2026-12-21,2027-03-21
+5.3,true,risk,Admins with access to many client estates need separation between request approval and execution,D01,not-evidenced,,ISMS Manager,2026-12-21,2027-03-21
+5.4,true,obligation,NIS2 Art. 20 (OB-07): management must approve and oversee risk-management measures,OB-07,implemented,SD-OP-032,Managing Director,2026-12-21,2027-12-21
+5.5,true,obligation,NIS2 Art. 23 staged reporting (OB-09) requires known authority contacts,OB-09,not-evidenced,,Harborline incident lead,2026-12-21,2027-03-21
+5.6,true,risk,Threat information from MSP security communities supports remote-tool and MFA risk treatment,D01,not-evidenced,,Security Team Lead,2026-12-21,2027-03-21
+5.7,true,risk,Remote management tools are a high-value target; threat intelligence informs MSP defences,D01,implemented,SD-OP-002,Security Team Lead,2026-12-21,2027-12-21
+5.8,true,risk,Client onboarding and internal projects introduce new access and cloud risks,D01,not-evidenced,,ISMS Manager,2026-12-21,2027-03-21
+5.9,true,business,"Client assets, 33 directory accounts and 18 billed cloud accounts must be inventoried",EVR-P3-0001,not-evidenced,,ISMS Manager,2026-12-21,2027-03-21
+5.10,true,obligation,Processor for Northstar under DPA (OB-10): client data used only per controller instructions,OB-10,implemented,SD-OP-003,Harborline Privacy Lead,2026-12-21,2027-12-21
+5.11,true,risk,Stale leaver accounts risk: assets and access must be returned on exit,D01,not-evidenced,,HR Manager,2026-12-21,2027-03-21
+5.12,true,obligation,"Client data of differing sensitivity (healthcare, logistics) needs classification",EVR-P3-0004,not-evidenced,,ISMS Manager,2026-12-21,2027-03-21
+5.13,true,obligation,Classified client data needs consistent labelling in tickets and exports,D01,implemented,SD-OP-004,ISMS Manager,2026-12-21,2027-12-21
+5.14,true,risk,Data moves between Harborline and client estates via remote tools and backups,D01,not-evidenced,,Security Team Lead,2026-12-21,2027-03-21
+5.15,true,obligation,NIS2 Art. 21 access controls (OB-08); D02 documents privileged procedures (design) but no operating record exists,OB-08;D02,design-only,,Security Team Lead,2026-12-21,2027-03-21
+5.16,true,risk,33 directory identities must be managed through their full lifecycle,EVR-P3-0003,implemented,SD-OP-005,Security Team Lead,2026-12-21,2027-12-21
+5.17,true,risk,Missed MFA on remote tools makes authentication information a key risk,D01,not-evidenced,,Security Team Lead,2026-12-21,2027-03-21
+5.18,true,obligation,Cedarfield Schedule S 3 (OB-04) requires a role-based access review; D02 states quarterly review aims (design) but no dated review record,OB-04;D02;EVR-P3-0003,design-only,,Service Delivery Manager,2026-12-21,2027-03-21
+5.19,true,obligation,NIS2 Art. 21 supply-chain security (OB-08); consultant 'not funded' exclusion rejected,OB-08;D01,implemented,SD-OP-006,Service Delivery Manager,2026-12-21,2027-12-21
+5.20,true,obligation,Supplier agreements must carry security terms owed to Harborline's clients,D01,not-evidenced,,Legal and Compliance Lead,2026-12-21,2027-03-21
+5.21,true,obligation,NIS2 Art. 21 supply-chain security (OB-08) covers cloud and remote-tool suppliers,OB-08;EVR-P3-0001,not-evidenced,,Service Delivery Manager,2026-12-21,2027-03-21
+5.22,true,risk,Vendor assessments are claimed and supplier services change over time,D02,implemented,SD-OP-007,Service Delivery Manager,2026-12-21,2027-12-21
+5.23,true,obligation,18 billed cloud accounts incl. billing-only CLD-07; NIS2 Art. 21 supply chain (OB-08); consultant 'no cloud operations' exclusion rejected,OB-08;EVR-P3-0001,not-evidenced,,Cloud Operations Lead,2026-12-21,2027-03-21
+5.24,true,obligation,"Northstar 24h notice (OB-01), Cedarfield 1-business-day escalation (OB-06) and NIS2 Art. 23 (OB-09) need prepared incident management",OB-01;OB-06;OB-09,not-evidenced,,Harborline incident lead,2026-12-21,2027-03-21
+5.25,true,risk,Events across client estates must be triaged consistently,D01,partial,SD-OP-008,Security Team Lead,2026-12-21,2027-03-21
+5.26,true,obligation,"Response must meet different clocks: OB-01 24h, OB-06 1 business day, OB-09 staged NIS2, OB-12 GDPR processor notice",OB-01;OB-06;OB-09;OB-12,not-evidenced,,Harborline incident lead,2026-12-21,2027-03-21
+5.27,true,business,Lessons from incidents and failed restores must feed back into controls,EVR-P3-0004,not-evidenced,,ISMS Manager,2026-12-21,2027-03-21
+5.28,true,obligation,Incident evidence may be inspected by Northstar (OB-02) or needed for NIS2 reports (OB-09),OB-02;OB-09,implemented,SD-OP-009,Security Team Lead,2026-12-21,2027-12-21
+5.29,true,obligation,NIS2 Art. 21 continuity (OB-08) and GDPR Art. 32 resilience (OB-11),OB-08;OB-11,not-evidenced,,Service Delivery Manager,2026-12-21,2027-03-21
+5.30,true,obligation,GDPR Art. 32 resilience and testing (OB-11) and NIS2 Art. 21 continuity (OB-08); restore tests show failures,OB-11;OB-08;EVR-P3-0004,not-evidenced,,Service Delivery Manager,2026-12-21,2027-03-21
+5.31,true,obligation,"Binding contract, NIS2 and GDPR duties (OB-01 to OB-16) must be identified; consultant 'not funded' exclusion rejected",OB-01;OB-08;OB-11,implemented,SD-OP-010,Legal and Compliance Lead,2026-12-21,2027-12-21
+5.32,true,business,Licensed remote tools and software are used to deliver managed services,D02,not-evidenced,,Legal and Compliance Lead,2026-12-21,2027-03-21
+5.33,true,obligation,"Northstar inspection (OB-02) and Cedarfield record sampling (OB-05) need retained, protected records",OB-02;OB-05,not-evidenced,,Service Delivery Manager,2026-12-21,2027-03-21
+5.34,true,obligation,"Harborline is GDPR processor for Northstar personal data (OB-10, OB-11)",OB-10;OB-11,not-evidenced,,Harborline Privacy Lead,2026-12-21,2027-03-21
+5.35,true,obligation,OB-03 certificate milestone and OB-05 customer audit right require independent review,OB-03;OB-05,not-evidenced,,ISMS Manager,2026-12-21,2027-03-21
+5.36,true,obligation,"Compliance with policies must be checked, not assumed from documents",D02,not-evidenced,,ISMS Manager,2026-12-21,2027-03-21
+5.37,true,business,Privileged procedures and restore exercises need documented operating procedures,D02,implemented,SD-OP-012,Service Delivery Manager,2026-12-21,2027-12-21
+6.1,true,risk,Staff gain privileged access to client estates and need screening,D01,not-evidenced,,HR Manager,2026-12-21,2027-03-21
+6.2,true,obligation,Employment terms must bind staff to client confidentiality and security duties,D01,not-evidenced,,HR Manager,2026-12-21,2027-03-21
+6.3,true,obligation,NIS2 Art. 20 (OB-07) requires management training; missed remote-tool MFA shows staff need awareness,OB-07;D01,implemented,SD-OP-013,HR Manager,2026-12-21,2027-12-21
+6.4,true,business,Policy breaches need a defined disciplinary process,D01,not-evidenced,,HR Manager,2026-12-21,2027-03-21
+6.5,true,risk,Stale leaver accounts show exit responsibilities must be enforced,D01,not-evidenced,,HR Manager,2026-12-21,2027-03-21
+6.6,true,obligation,Staff and contractors handle client confidential information,D01,implemented,SD-OP-014,Legal and Compliance Lead,2026-12-21,2027-12-21
+6.7,true,risk,Staff administer client systems remotely through remote tools,D01,not-evidenced,,Security Team Lead,2026-12-21,2027-03-21
+6.8,true,obligation,"Staff event reports start the OB-01, OB-06, OB-09 and OB-12 notification clocks",OB-01;OB-06;OB-09;OB-12,not-evidenced,,Harborline incident lead,2026-12-21,2027-03-21
+7.1,true,risk,Harborline premises host staff with client admin access,D02,implemented,SD-OP-015,Facilities Manager,2026-12-21,2027-12-21
+7.2,true,risk,Office entry must be controlled where admin workstations are located,D02,not-evidenced,,Facilities Manager,2026-12-21,2027-03-21
+7.3,true,risk,Offices and server rooms holding client access need protection,D02,not-evidenced,,Facilities Manager,2026-12-21,2027-03-21
+7.4,true,risk,Premises monitoring is operated (SD-OP-016) and protects admin workstations,EVR-P3-0002,implemented,SD-OP-016,Facilities Manager,2026-12-21,2027-12-21
+7.5,true,risk,On-site equipment (incl. HARBOR-SRV01) needs environmental protection,D02,not-evidenced,,Facilities Manager,2026-12-21,2027-03-21
+7.6,true,risk,Any server or network room in scope is a secure area,D02,not-evidenced,,Facilities Manager,2026-12-21,2027-03-21
+7.7,true,risk,Screens show client data and admin consoles,D02,implemented,SD-OP-017,Facilities Manager,2026-12-21,2027-12-21
+7.8,true,risk,Servers and network equipment must be sited and protected,D02,not-evidenced,,Facilities Manager,2026-12-21,2027-03-21
+7.9,true,risk,Staff laptops with remote tools are used off-premises,D02,not-evidenced,,Security Team Lead,2026-12-21,2027-03-21
+7.10,true,risk,Backup and export media hold client data,EVR-P3-0004,implemented,SD-OP-018,Service Delivery Manager,2026-12-21,2027-12-21
+7.11,true,risk,On-site servers need resilient supporting utilities,D02,not-evidenced,,Facilities Manager,2026-12-21,2027-03-21
+7.12,true,risk,Office cabling carries admin traffic to client estates,D02,not-evidenced,,Facilities Manager,2026-12-21,2027-03-21
+7.13,true,risk,Equipment supporting services must be maintained; SD-OP-019 maintenance failed,EVR-P3-0002,partial,SD-OP-019,Facilities Manager,2026-12-21,2027-03-21
+7.14,true,obligation,Client data must be removed before equipment is disposed of or reused,D01,not-evidenced,,Facilities Manager,2026-12-21,2027-03-21
+8.1,true,risk,Admin endpoints hold remote tools with access to client estates,D01,not-evidenced,,Security Team Lead,2026-12-21,2027-03-21
+8.2,true,risk,Privileged access across managed clients; 11 privileged directory accounts,EVR-P3-0003,partial,EVR-P3-0003,Security Team Lead,2026-12-21,2027-03-21
+8.3,true,risk,Access to client information must be restricted to assigned staff,D01,not-evidenced,,Security Team Lead,2026-12-21,2027-03-21
+8.4,true,risk,Scripts and automation source can alter client systems,D02,not-evidenced,,Service Delivery Manager,2026-12-21,2027-03-21
+8.5,true,obligation,NIS2 Art. 21 access controls (OB-08); directory shows accounts without MFA,OB-08;EVR-P3-0003,partial,EVR-P3-0003,Security Team Lead,2026-12-21,2027-03-21
+8.6,true,business,Capacity of 18 cloud accounts and backup storage affects service levels,EVR-P3-0001,not-evidenced,,Cloud Operations Lead,2026-12-21,2027-03-21
+8.7,true,risk,Endpoints and servers connect to many client networks,D01,not-evidenced,,Security Team Lead,2026-12-21,2027-03-21
+8.8,true,risk,Unpatched remote tools and servers expose all managed clients,D01,implemented,SD-OP-022,Security Team Lead,2026-12-21,2027-12-21
+8.9,true,risk,Cloud and server configurations must follow secure baselines,EVR-P3-0001,not-evidenced,,Cloud Operations Lead,2026-12-21,2027-03-21
+8.10,true,obligation,Client data must be deleted at contract end or on request,D01,not-evidenced,,Legal and Compliance Lead,2026-12-21,2027-03-21
+8.11,true,obligation,Client personal data must be masked outside production use,EVR-P3-0002,implemented,SD-OP-023,Security Team Lead,2026-12-21,2027-12-21
+8.12,true,risk,Remote tools and exports can leak client data,D01,not-evidenced,,Security Team Lead,2026-12-21,2027-03-21
+8.13,true,obligation,GDPR Art. 32 resilience and testing (OB-11); cloud backup dependency risk; consultant exclusion rejected,OB-11;D01;EVR-P3-0004,partial,EVR-P3-0004,Service Delivery Manager,2026-12-21,2027-03-21
+8.14,true,business,Managed services require redundant processing to meet client availability,EVR-P3-0002,not-evidenced,,Cloud Operations Lead,2026-12-21,2027-03-21
+8.15,true,obligation,Logs are needed for NIS2 incident reports (OB-09) and Northstar inspection (OB-02),OB-09;OB-02,not-evidenced,,Security Team Lead,2026-12-21,2027-03-21
+8.16,true,obligation,Detecting incidents starts the OB-01/OB-06/OB-09 clocks; consultant monitoring exclusion rejected,OB-01;OB-06;OB-09;D01,not-evidenced,,Security Team Lead,2026-12-21,2027-03-21
+8.17,true,business,Logs across client estates need synchronised time for correlation,EVR-P3-0002,implemented,SD-OP-025,Security Team Lead,2026-12-21,2027-12-21
+8.18,true,risk,Admin utilities can bypass controls on client systems,D01,not-evidenced,,Security Team Lead,2026-12-21,2027-03-21
+8.19,true,risk,Software installed on managed servers must be controlled,D01,not-evidenced,,Service Delivery Manager,2026-12-21,2027-03-21
+8.20,true,risk,Harborline networks connect to client estates,D01,implemented,SD-OP-026,Security Team Lead,2026-12-21,2027-12-21
+8.21,true,risk,Network and cloud services are consumed from providers,EVR-P3-0001,not-evidenced,,Cloud Operations Lead,2026-12-21,2027-03-21
+8.22,true,risk,Client networks must be segregated from each other and from Harborline,D01,not-evidenced,,Security Team Lead,2026-12-21,2027-03-21
+8.23,true,risk,Staff browsing from admin endpoints; SD-OP-027 web filtering failed,EVR-P3-0002,partial,SD-OP-027,Security Team Lead,2026-12-21,2027-03-21
+8.24,true,obligation,Client data in backups and transit must be encrypted,D01,not-evidenced,,Security Team Lead,2026-12-21,2027-03-21
+8.25,true,risk,Harborline builds and maintains scripts and applications (8.26 records exist),EVR-P3-0002,not-evidenced,,Service Delivery Manager,2026-12-21,2027-03-21
+8.26,true,risk,Applications used for service delivery need security requirements,EVR-P3-0002,implemented,SD-OP-028,Service Delivery Manager,2026-12-21,2027-12-21
+8.27,true,risk,Service platform design must apply secure architecture principles,EVR-P3-0001,not-evidenced,,Cloud Operations Lead,2026-12-21,2027-03-21
+8.28,true,risk,In-house scripts and tooling run with privileges on client systems,D02,not-evidenced,,Service Delivery Manager,2026-12-21,2027-03-21
+8.29,true,risk,Security testing of developed tooling is operated (SD-OP-029),EVR-P3-0002,implemented,SD-OP-029,Service Delivery Manager,2026-12-21,2027-12-21
+8.30,false,business,"No outsourced development observed: suppliers deliver operations, not code (D02 vendor assessments); review if a developer is contracted",D02,not-applicable,,ISMS Manager,2026-12-21,2027-03-21
+8.31,true,risk,Sandbox cloud accounts (CLD-04/09/14) exist beside platform/operations accounts,EVR-P3-0001,not-evidenced,,Cloud Operations Lead,2026-12-21,2027-03-21
+8.32,true,risk,Changes to client and cloud systems must be controlled,EVR-P3-0002,implemented,SD-OP-030,Service Delivery Manager,2026-12-21,2027-12-21
+8.33,true,obligation,"Restore tests use real client data, which must be protected as test information",EVR-P3-0004,not-evidenced,,Service Delivery Manager,2026-12-21,2027-03-21
+8.34,true,business,Internal and client audits must not disrupt production services,D03,not-evidenced,,ISMS Manager,2026-12-21,2027-03-21
