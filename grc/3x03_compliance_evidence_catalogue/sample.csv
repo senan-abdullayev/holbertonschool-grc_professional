@@ -1,0 +1,26 @@
+ticketId,category,employmentType,populationPeriod,selectionRule,expectedControl,observedEvidence,evidenceId,evidenceDate,exception,rationale
+JML-001,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-03,EVR-P4-0004,2026-07-04,false,left 06-02; state ok
+JML-002,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-04,EVR-P4-0004,2026-07-04,false,left 06-03; state ok
+JML-003,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-05,EVR-P4-0004,2026-07-04,false,left 06-04; state ok
+JML-004,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-06,EVR-P4-0004,2026-07-04,false,left 06-05; state ok
+JML-005,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-07,EVR-P4-0004,2026-07-04,false,left 06-06; state ok
+JML-006,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-08,EVR-P4-0004,2026-07-04,false,left 06-07; state ok
+JML-007,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-09,EVR-P4-0004,2026-07-04,false,left 06-08; state ok
+JML-008,leaver,contractor,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-10,EVR-P4-0004,2026-07-04,false,left 06-09; state ok
+JML-009,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-11,EVR-P4-0004,2026-07-04,false,left 06-10; state ok
+JML-010,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-12,EVR-P4-0004,2026-07-04,false,left 06-11; state ok
+JML-011,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-13,EVR-P4-0004,2026-07-04,false,left 06-12; state ok
+JML-012,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-14,EVR-P4-0004,2026-07-04,false,left 06-13; state ok
+JML-013,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-15,EVR-P4-0004,2026-07-04,false,left 06-14; state ok
+JML-014,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-16,EVR-P4-0004,2026-07-04,false,left 06-15; state ok
+JML-015,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-17,EVR-P4-0004,2026-07-04,false,left 06-16; state ok
+JML-016,leaver,contractor,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP disabled 06-15; HA-RMM-016 enabled,EVR-P4-0004,2026-07-04,true,left 06-15; screenshot claim false; no nonconformity
+JML-017,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-19,EVR-P4-0004,2026-07-04,false,left 06-18; state ok
+JML-018,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-20,EVR-P4-0004,2026-07-04,false,left 06-19; state ok
+JML-019,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-21,EVR-P4-0004,2026-07-04,false,left 06-20; state ok
+JML-020,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-22,EVR-P4-0004,2026-07-04,false,left 06-21; state ok
+JML-021,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-23,EVR-P4-0004,2026-07-04,false,left 06-22; state ok
+JML-022,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-24,EVR-P4-0004,2026-07-04,false,left 06-23; state ok
+JML-023,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-25,EVR-P4-0004,2026-07-04,false,left 06-24; state ok
+JML-024,leaver,contractor,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-26,EVR-P4-0004,2026-07-04,false,left 06-25; state ok
+JML-025,leaver,employee,H1-2026,census 25/25,disable AD+IdP+RMM,AD/IdP/RMM disabled 06-02,EVR-P4-0004,2026-07-04,false,left 06-01; state ok
