@@ -1,0 +1,43 @@
+Harborline P3 Ninety-Three Decisions - evidence trail and open questions
+ISMS Manager | portal http://localhost:8082 (P3, evidence only, no change requests) | UTC
+
+EVIDENCE RECEIPTS (all requested 2026-12-21)
+EVR-P3-0001 15:22:27 cloud, billing+service, all billed accounts, 18 rows, sha256 f1515e4d8a48f50b3998cc01c7dc81be7fb817ec54b8612145a8c895d932ba00
+EVR-P3-0002 15:22:27 service-desk operating records, 40 rows, sha256 b0d82bc943ba29b23c7ed1b411fc991ed49e1fb341fe19958f4b1a3ef529382d
+EVR-P3-0003 15:22:42 directory access, 33 rows, sha256 ed3dc4b3af6d0078da82e8ea531146f4058d38692f0a3390a2d8a5c20dea00ec
+EVR-P3-0004 15:22:42 backup restore tests, 12 rows, sha256 6c7db3b5c371de2398ae792754238f6e52308ecaa8cf78817d22bd8bc82b7066
+EVR-P3-0005 15:22:42 consultant draft SoA, 93 rows, sha256 8a982c0f1d4a9a825ab83bb02d878b1e507be5faf42409b3b096e6ff406ae00d
+Other sources: D01-D05 (artifact pack), OB-01..OB-16 (P1 obligations.csv)
+
+DISPUTE 1 - CLOUD EXCLUSION (5.23)
+- Default service-only view = 17 accounts (per brief, not requested); full request = 18 incl. billing-only CLD-07 (Finance).
+- 18/18 billed to Harborline; all inScope=review-required. Check my lab: cloud population passed (1a-flag.txt).
+- Consultant "No cloud operations" (EVR-P3-0005) rejected; cited SD-5-23 exists in no export.
+- soa.csv: 5.23 applicable (OB-08), not-evidenced. Follow-up dated in answer-auditor.md.
+
+DISPUTE 2 - UNPROVEN OPERATION (five claims probed)
+- 5.19 implemented: SD-OP-006 2026-07-07 success (consultant "Not funded" rejected, OB-08).
+- 5.23 not-evidenced: no 5.23 operating record in EVR-P3-0002.
+- 8.2 partial: SD-OP-020 review ok, but HA-ADM-012 privileged without MFA (EVR-P3-0003).
+- 8.5 partial: HA-ADM-004 and HA-ADM-012 without MFA (EVR-P3-0003).
+- 8.13 partial: TEST-002 and TEST-007 failed (EVR-P3-0004); a backup job is not a restore.
+- Design-only (policy/claim, no record): 5.15, 5.18 (D02). Policies are not operating proof.
+- soa.csv: 92 applicable / 1 excluded (8.30); 24 implemented, 6 partial, 2 design-only,
+  60 not-evidenced. Implemented rows cite real SD-OP IDs only. Validator passed (5a-flag.txt).
+
+DISPUTE 3 - 2013 vs 2022 MAPPING (D04 questionnaire)
+- 2013 labels are kept as historical citations; the SoA uses only 2022 IDs (5.1-8.34).
+- A.15 supplier relationships -> 5.19-5.22. 5.23 (cloud) is new in 2022: no 2013 equivalent.
+- A.12 operations security has no 1:1 target; it splits across several 2022 controls
+  (e.g. 5.37, 8.6, 8.7, 8.8, 8.13, 8.15, 8.16, 8.19, 8.32). A similar label is not equivalence.
+
+UNRESOLVED QUESTIONS
+1. Which of the 18 cloud accounts are in certification scope? Owner: Cloud Operations Lead.
+2. Root cause and retest of TEST-002 / TEST-007 - none on record. Due 2027-01-15.
+3. Why is HA-ADM-012 privileged without MFA, and is it disabled or enforced? Due 2027-01-15.
+4. Were 5.15 and 5.18 ever operated? No dated access review exists for OB-04 (Cedarfield).
+5. SD-OP-011 (5.34) and SD-OP-024 (8.14) show evidenceAvailable=false - where is the proof?
+6. 5.25: latest record SD-OP-008 (2026-09-09) failed after an earlier success - recurring?
+7. 8.30 exclusion rests on absence of evidence - confirm no development suppliers by 2027-03-21.
+8. P1 scope.md and the P2 ISMS map were not in the P3 pack; scope boundary not re-verified.
+No certificate is claimed; no licensed ISO text is reproduced.
