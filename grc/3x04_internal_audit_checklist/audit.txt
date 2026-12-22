@@ -1,0 +1,43 @@
+LEDGERLINE AUDIT: EVIDENCE TRAIL (2026-12-22). Files: README.md, audit-plan.md, checklist.csv, findings.csv, statements.md, closing.md, report.md, cap.csv.
+Receipts: EVR-P5-0001 cases (11, independent, both systems), 0002 tickets (55), 0003 and 0004 interviews. Hashes in report.md. Portal checks passed: 3a and 4a.
+
+1 INDEPENDENCE
+Fact: Harborline employs me and runs part of Ledgerline IT (D04). Safeguards in audit-plan.md: Harborline-operated controls not graded, handed to a separate reviewer; read-only work; no remediation; independence declaration. Pack hashes in README.md.
+Assumption: the separate reviewer exists. None was named in the pack and none is confirmed.
+
+2 EXCLUDED SAMPLES
+- LED-010 (9.3, EVR-P5-0001, 2026-02-11): the record says no mandatory monthly interval applies in the selected criteria. 9.3 as selected sets none, so no breach.
+- LED-011 (A.8.13, 2026-03-12): the record says the schedule is allowed under the documented risk-based policy. The criterion is met.
+Both appear as observations in statements.md and are not in findings.csv. Basis: D05, a nonconformity needs a violated criterion.
+
+3 NINE FINDINGS
+Rule (statements.md): Major = repeated failure or defeats the control's purpose; Minor = one instance in the sample.
+Major: F-01 LED-001 A.5.18 (no review evidence, 2 of 2 cycles); F-02 LED-002 A.8.5 (administrator bypass); F-04 LED-004 A.8.13 (restore missed target).
+Minor: F-03 LED-003, F-05 LED-005, F-06 LED-006, F-07 LED-007, F-08 LED-008, F-09 LED-009.
+Evidence for each: case, sample and evidence ID, record date, EVR-P5-0001 (findings.csv, statements.md).
+
+4 GENUINE VERSUS NOT SUPPORTED
+- Genuine: the nine above.
+- Excluded: LED-010, LED-011.
+- Unsupported: the Operations Head and Security Officer claims that reviews and alerts always operate. EVR-P5-0003 and 0004 show no dated records, so they are leads only.
+- Not used: the three tickets the Operations Head prepared (D03).
+
+5 CORRECTIVE ACTION
+Owners respond within 10 working days (closing.md): correction, root cause, corrective action, evidence offered. Monitoring: a log of owner, due date and status, reviewed weekly, with escalation to management when a date is missed (report.md clock: responses 2027-01-08, plans 2027-01-15). Verification by me on a new independent sample.
+
+6 EFFECTIVENESS CRITERIA (from 2027-01-22)
+- F-01: dated review records for two consecutive quarters.
+- F-02: 0 enabled administrators without enforced authentication in the full account list.
+- F-04: two consecutive restore tests within the agreed target.
+- F-03, 05, 06, 07, 08, 09: a new sample of at least 10 records per control with 0 repeats.
+Evidence needed: dated, attributable system records. Statements are not accepted.
+
+7 UNRESOLVED AND LIMITS
+- LED-006 to 008 are dated July to September but the export gives H1-2026. Ledgerline to confirm.
+- LED-007's criterion (9.2, internal audit) does not obviously fit its excerpt. To confirm.
+- Cases have no evidence ID column. LL-EV-00N is paired with LED-00N by number; only 001 to 005 match ticket dates.
+- Causes were not examined. Sample results do not extend to the population.
+- Testing needed: full account list (F-02), full restore history (F-04), reviewer for Harborline-operated controls.
+
+8 FACTS VERSUS ASSUMPTIONS
+Facts: receipts, record text and dates, the interview statements, portal check results. Assumptions: reviewer availability, proposed dates, ID pairing, causes.
