@@ -1,0 +1,50 @@
+Harborline P4 audit trail. Portal exports of 2026-12-21 (UTC); H1-2026 data; RMM observedAt 2026-07-04.
+
+RECEIPTS (sha256)
+EVR-P4-0001 HR leavers, 28: 4c24f02408fe0207d5dfe599ccfdab771a85346b9491e8d32a13b727200a8543
+EVR-P4-0002 AD accounts, 82: 14c7dbe3b7c7758aca56ed94d81325783de799cd454eabc3c016010db993422e
+EVR-P4-0003 IdP accounts, 82: c3695bb92ced03887b4e418d68b1f9f83b3282b1797dcd9d5e106f76e4069cec
+EVR-P4-0004 RMM before, 82: b05a8aa4a86d1ce8ab51e93cd9520ff2232bff7288491f16d096ee18df0f255a
+EVR-P4-0005 restore tests, 13: 3f224cf653ecde1d6386b0b253cb978c9f0716444973554e96295b1eff63e802
+EVR-P4-0006 walkthrough: 13b0d1b78e83060a652921cfe667c34f74a4f2b78bc2b3f81c60dd9f881d9936
+EVR-P4-0007 JML tickets, 25: f8da21248bdbbfa5df7260a17884923d93eba617d235f276e5e08461da0207c3
+EVR-P4-0008 attachments, 25: 1d3cb65d5893add43e201500168024318588fe7f6aaf390d4f46808dda0ae17c
+EVR-P4-0009 RMM pre-change, same as 0004: b05a8aa4a86d1ce8ab51e93cd9520ff2232bff7288491f16d096ee18df0f255a
+EVR-P4-0010 RMM post-change: 45390de84a239a305aafc2fff86e4f048b672228bfda330d73cff2595e4179c6
+RFC-P4-0001: disable HA-RMM-016, Service Delivery Head approval, APPLIED 19:11:48Z.
+
+METHOD
+- Population: HR leavers incl. contractors, joined on personId to AD, IdP, RMM.
+- Tickets: all 25 in EVR-P4-0007 tested (census, not a sample), so no sampling error within that list; nothing shown beyond it.
+- State exports decide. Screenshots, walkthrough, policy and job status do not prove operation.
+
+CONTRACTOR OMISSION
+An employee-only HR view gives 25; the full population is 28 (contractors PERSON-008, 016, 024). The one access exception is a contractor, so omission would have hidden it.
+
+DATES (HR/AD/IdP/RMM, date granularity)
+AD and IdP 28/28 disabled on leave date or next day. RMM 27/28 at 2026-07-04; HA-RMM-016 enabled 19 days after leave, disabled 2026-12-21 (189 days after leave).
+
+BACKUP
+13/13 jobs green; 11/13 restores succeeded. RESTORE-004 and 009 failed.
+
+ERROR RATES
+RMM removal 1/28 (3.6%). Leavers without ticket 3/28 (10.7%: PERSON-026..028). Restore failures 2/13 (15.4%). Tickets without screenshot 5/25 (20%). Screenshot contradicted by system state: ATT-JML-016.
+
+CORRECTIVE ACTION
+Done: RFC-P4-0001; nonconformity logged; post-check EVR-P4-0010 (only that row changed).
+Proposed, not yet agreed: state export before ticket closure; monthly HR/ticket/RMM reconciliation; sign-in review of HA-RMM-016; retest failed restores. See memo-owner.md and findings.md.
+
+PORTAL CHECKS
+1a, 4a, 6a passed. Altered copies of sample.csv were also submitted as validator tests; the unaltered file was submitted last and is the sample of record. It shows the pre-change state.
+
+UNRESOLVED
+1. Was HA-RMM-016 used after 2026-06-15?
+2. Why was JML-016 closed with a "disabled" claim? Cause unverified.
+3. Do records exist for PERSON-026..028?
+4. No joiner or mover tickets: are those processes operating?
+5. All tickets opened 2026-06-15: were requests made before action?
+6. RMM observedAt is still 2026-07-04 on the post-change export.
+7. Were RESTORE-004 and 009 retested? Recovery objectives?
+8. Patch scan evidence was not available.
+9. MFA enforcement (registration only) not shown.
+10. No evidence on operation after June 2026.
